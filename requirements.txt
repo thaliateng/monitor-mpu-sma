@@ -1,0 +1,4 @@
+maspy-ml==2026.11.12
+requests
+python-dotenv
+pytest

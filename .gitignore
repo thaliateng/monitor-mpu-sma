@@ -1,0 +1,13 @@
+# segredos
+.env
+# ambiente Python
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+# resultados de execução
+saida/*
+!saida/.gitkeep
+# sistema
+.DS_Store
+Thumbs.db
