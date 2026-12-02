@@ -1,7 +1,80 @@
-"""Cálculo dos indicadores por vara e por desfecho (sem MASPY). Etapa E3."""
+"""Cálculo dos indicadores por vara e por desfecho (sem MASPY). Etapa E3.
+
+Entrada: lista de resultado_prazo, cada um (numero_processo, vara, horas, codigo, status),
+como sai de nucleo.prazo.avaliar_processo().
+
+Saída: um indicador por vara, (vara, n_validos, pct_fora, mediana_h, referencia_pct):
+- n_validos: processos com prazo medido (status "no_prazo" ou "fora");
+  "declinio" e "sem_dados" não entram na conta;
+- pct_fora: % dos válidos decididos depois de 48 h (None se a vara não tem válidos);
+- mediana_h: mediana das horas até a decisão (None se a vara não tem válidos);
+- referencia_pct: percentil PERCENTIL_REFERENCIA do pct_fora entre as varas com pelo
+  menos MIN_PROCESSOS_VARA válidos. É o mesmo número para todas as varas e é usado
+  pelo Alerta no modo "relativo". None se nenhuma vara tiver válidos suficientes.
+"""
+import statistics
+
+import config
+
+VALIDOS = ("no_prazo", "fora")
+SEM_VARA = "(vara não informada)"
+
+
+def percentil(valores, p):
+    """Percentil p (0 a 100) com interpolação linear (igual ao PERCENTIL.INC do Excel)."""
+    if not valores:
+        return None
+    if len(valores) == 1:
+        return valores[0]
+    if p >= 100:
+        return max(valores)
+    if p <= 0:
+        return min(valores)
+    # quantiles(n=100) devolve os percentis 1..99; "inclusive" = mesmo método do Excel
+    return statistics.quantiles(valores, n=100, method="inclusive")[int(p) - 1]
+
+
+def agrupar_por_vara(resultados):
+    """Junta os resultados por vara: {vara: [resultado, resultado, ...]}."""
+    grupos = {}
+    for resultado in resultados:
+        vara = resultado[1] or SEM_VARA
+        grupos.setdefault(vara, []).append(resultado)
+    return grupos
+
+
+def resumo_da_vara(resultados_da_vara):
+    """Para UMA vara: (n_validos, pct_fora, mediana_h)."""
+    validos = [r for r in resultados_da_vara if r[4] in VALIDOS]
+    if not validos:
+        return 0, None, None
+    n_fora = sum(1 for r in validos if r[4] == "fora")
+    pct_fora = round(100 * n_fora / len(validos), 1)
+    mediana_h = round(statistics.median(r[2] for r in validos), 2)
+    return len(validos), pct_fora, mediana_h
 
 
 def indicadores_por_vara(resultados):
-    """TODO (E3): recebe a lista de resultado_prazo e devolve, por vara,
-    (vara, n_validos, pct_fora, mediana_h, referencia_pct)."""
-    raise NotImplementedError
+    """Recebe a lista de resultado_prazo e devolve, por vara,
+    (vara, n_validos, pct_fora, mediana_h, referencia_pct), em ordem alfabética de vara.
+
+    Passos:
+    1. agrupa os resultados por vara;
+    2. para cada vara, conta os válidos, calcula % fora do prazo e mediana de horas;
+    3. calcula a referência: percentil das varas com válidos suficientes
+       (varas pequenas ficam de fora para não distorcer a referência);
+    4. junta tudo num indicador por vara.
+    """
+    resumos = {vara: resumo_da_vara(lista) for vara, lista in agrupar_por_vara(resultados).items()}
+
+    pcts_elegiveis = [
+        pct for n, pct, _ in resumos.values() if n >= config.MIN_PROCESSOS_VARA
+    ]
+    referencia = percentil(pcts_elegiveis, config.PERCENTIL_REFERENCIA)
+    if referencia is not None:
+        referencia = round(referencia, 1)
+
+    return [
+        (vara, n, pct, mediana, referencia)
+        for vara, (n, pct, mediana) in sorted(resumos.items())
+    ]
