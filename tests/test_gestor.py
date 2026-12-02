@@ -16,6 +16,16 @@ INDICADORES = [
 ALERTAS = [("Vara Fictícia B", 50.0, 30.0, 12)]
 
 
+def test_montar_painel_desfechos_em_ordem_fixa():
+    por_desfecho = [("nao_concedida", 3, 0.0, 10.0), ("concedida", 5, 20.0, 30.0),
+                    ("concedida_em_parte", 0, None, None)]
+    dados = montar_painel(INDICADORES, ALERTAS, "x", por_desfecho)
+    assert [d["desfecho"] for d in dados["desfechos"]] == [
+        "concedida", "concedida_em_parte", "nao_concedida"]
+    assert dados["desfechos"][0] == {"desfecho": "concedida", "n_validos": 5,
+                                     "pct_fora": 20.0, "mediana_h": 30.0}
+
+
 def test_montar_painel():
     dados = montar_painel(INDICADORES, ALERTAS, "2026-12-01T10:00:00")
     assert dados["gerado_em"] == "2026-12-01T10:00:00"
@@ -65,3 +75,6 @@ def test_simulacao_grava_fora_do_painel_publico():
     assert antes == depois
     dados = json.loads((RAIZ / "saida" / "simulacao" / "dados.json").read_text(encoding="utf-8"))
     assert dados["resumo"]["n_varas_com_alerta"] == 1
+    assert dados["simulacao"] is True
+    assert len(dados["desfechos"]) == 3
+    assert sum(d["n_validos"] for d in dados["desfechos"]) == dados["resumo"]["n_processos_validos"]

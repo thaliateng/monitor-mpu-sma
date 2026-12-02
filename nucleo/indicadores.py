@@ -11,6 +11,9 @@ Saída: um indicador por vara, (vara, n_validos, pct_fora, mediana_h, referencia
 - referencia_pct: percentil PERCENTIL_REFERENCIA do pct_fora entre as varas com pelo
   menos MIN_PROCESSOS_VARA válidos. É o mesmo número para todas as varas e é usado
   pelo Alerta no modo "relativo". None se nenhuma vara tiver válidos suficientes.
+
+Também há indicadores_por_desfecho(): os mesmos números, agrupados pelo desfecho da
+decisão (concedida, concedida em parte, não concedida), somando todas as varas.
 """
 import statistics
 
@@ -44,7 +47,7 @@ def agrupar_por_vara(resultados):
 
 
 def resumo_da_vara(resultados_da_vara):
-    """Para UMA vara: (n_validos, pct_fora, mediana_h)."""
+    """Para UM grupo de resultados (uma vara ou um desfecho): (n_validos, pct_fora, mediana_h)."""
     validos = [r for r in resultados_da_vara if r[4] in VALIDOS]
     if not validos:
         return 0, None, None
@@ -78,3 +81,23 @@ def indicadores_por_vara(resultados):
         (vara, n, pct, mediana, referencia)
         for vara, (n, pct, mediana) in sorted(resumos.items())
     ]
+
+
+# Ordem fixa dos desfechos (sempre os 3, mesmo sem processos, para o Gestor saber quantos esperar)
+DESFECHOS = ["concedida", "concedida_em_parte", "nao_concedida"]
+
+
+def indicadores_por_desfecho(resultados):
+    """Recebe a lista de resultado_prazo e devolve, para cada desfecho da decisão,
+    (desfecho, n_validos, pct_fora, mediana_h), somando todas as varas.
+
+    O desfecho vem do código da decisão (config.DESFECHO_POR_CODIGO): códigos antigos e
+    novos do mesmo desfecho contam juntos. Serve para ver se, por exemplo, os pedidos
+    negados demoram mais que os concedidos. Só entram os válidos (no_prazo / fora).
+    """
+    grupos = {desfecho: [] for desfecho in DESFECHOS}
+    for resultado in resultados:
+        desfecho = config.DESFECHO_POR_CODIGO.get(resultado[3])
+        if desfecho in grupos:
+            grupos[desfecho].append(resultado)
+    return [(desfecho, *resumo_da_vara(grupos[desfecho])) for desfecho in DESFECHOS]

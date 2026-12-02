@@ -1,7 +1,8 @@
 """Agente Gestor (reativo). Etapa E7.
 
 Representa a Coordenadoria da Mulher / o público.
-Recebe:    indicador (todas as varas) e alerta (varas acima do limite)
+Recebe:    indicador (todas as varas), indicador_desfecho (os 3 desfechos)
+           e alerta (varas acima do limite)
 Ação:      atualiza docs/painel/dados.json, que o dashboard público lê,
            e grava saida/alertas.csv
 
@@ -20,6 +21,7 @@ from pathlib import Path
 from maspy import Agent, Any, Belief, gain, pl
 
 import config
+from nucleo.indicadores import DESFECHOS
 
 RAIZ = Path(config.__file__).resolve().parent
 PAINEL_PADRAO = RAIZ / config.ARQUIVO_PAINEL
@@ -27,15 +29,19 @@ ALERTAS_PADRAO = RAIZ / config.PASTA_SAIDA / "alertas.csv"
 COLUNAS_CSV = ["gerado_em", "vara", "pct_fora", "limite", "n_validos"]
 
 
-def montar_painel(indicadores, alertas, gerado_em):
+def montar_painel(indicadores, alertas, gerado_em, por_desfecho=(), simulacao=False):
     """Monta o conteúdo do dados.json (um dicionário) a partir da rodada.
 
-    indicadores: lista de (vara, n_validos, pct_fora, mediana_h, referencia_pct)
-    alertas:     lista de (vara, pct_fora, limite, n_validos)
+    indicadores:  lista de (vara, n_validos, pct_fora, mediana_h, referencia_pct)
+    alertas:      lista de (vara, pct_fora, limite, n_validos)
+    por_desfecho: lista de (desfecho, n_validos, pct_fora, mediana_h)
+    simulacao:    True quando os dados são fictícios (o painel mostra um aviso)
     """
+    ordem = {d: i for i, d in enumerate(DESFECHOS)}
     varas_com_alerta = {a[0] for a in alertas}
     return {
         "gerado_em": gerado_em,
+        "simulacao": simulacao,
         "tribunais": config.TRIBUNAIS,
         "data_inicio": config.DATA_INICIO,
         "prazo_legal_h": config.PRAZO_LEGAL_H,
@@ -62,6 +68,10 @@ def montar_painel(indicadores, alertas, gerado_em):
         "alertas": [
             {"vara": vara, "pct_fora": pct, "limite": limite, "n_validos": n}
             for vara, pct, limite, n in sorted(alertas)
+        ],
+        "desfechos": [
+            {"desfecho": desfecho, "n_validos": n, "pct_fora": pct, "mediana_h": mediana}
+            for desfecho, n, pct, mediana in sorted(por_desfecho, key=lambda d: ordem.get(d[0], 99))
         ],
     }
 
@@ -101,14 +111,18 @@ def decimal_br(valor):
 
 
 class Gestor(Agent):
-    def __init__(self, *args, arquivo_painel=PAINEL_PADRAO, arquivo_alertas=ALERTAS_PADRAO, **kwargs):
+    def __init__(self, *args, arquivo_painel=PAINEL_PADRAO, arquivo_alertas=ALERTAS_PADRAO,
+                 simulacao=False, **kwargs):
         """arquivo_painel / arquivo_alertas: onde gravar (a simulação usa outra pasta,
-        para dados fictícios nunca irem para o painel público)."""
+        para dados fictícios nunca irem para o painel público).
+        simulacao: marca o painel como dados fictícios."""
         super().__init__(*args, **kwargs)
+        self.simulacao = simulacao
         self.arquivo_painel = Path(arquivo_painel)
         self.arquivo_alertas = Path(arquivo_alertas)
         self.trava = threading.Lock()
         self.indicadores = []
+        self.por_desfecho = []  # sempre chegam len(DESFECHOS) por rodada
         self.alertas = []
         self.n_varas = None     # anunciado pelo Comparador (fim_indicadores)
         self.n_alertas = None   # anunciado pelo Alerta (fim_alertas)
@@ -118,6 +132,13 @@ class Gestor(Agent):
         self.rm(Belief("indicador", indicador, src))
         with self.trava:
             self.indicadores.append(indicador)
+        self.verificar_fim()
+
+    @pl(gain, Belief("indicador_desfecho", (Any, Any, Any, Any)))
+    def receber_desfecho(self, src, indicador):
+        self.rm(Belief("indicador_desfecho", indicador, src))
+        with self.trava:
+            self.por_desfecho.append(indicador)
         self.verificar_fim()
 
     @pl(gain, Belief("alerta", (Any, Any, Any, Any)))
@@ -146,25 +167,31 @@ class Gestor(Agent):
         with self.trava:
             if self.n_varas is None or self.n_alertas is None:
                 return
-            if len(self.indicadores) < self.n_varas or len(self.alertas) < self.n_alertas:
+            if (len(self.indicadores) < self.n_varas or len(self.alertas) < self.n_alertas
+                    or len(self.por_desfecho) < len(DESFECHOS)):
                 return
             indicadores, alertas = sorted(self.indicadores), sorted(self.alertas)
-            self.indicadores, self.alertas = [], []
+            por_desfecho = self.por_desfecho
+            self.indicadores, self.alertas, self.por_desfecho = [], [], []
             self.n_varas, self.n_alertas = None, None
-        self.publicar(indicadores, alertas)
+        self.publicar(indicadores, alertas, por_desfecho)
         if not config.MODO_CONTINUO:
             self.stop_cycle()
 
-    def publicar(self, indicadores, alertas):
+    def publicar(self, indicadores, alertas, por_desfecho):
         """Grava o painel e o CSV de alertas e imprime um relatório curto."""
         gerado_em = dt.datetime.now().isoformat(timespec="seconds")
-        gravar_painel(montar_painel(indicadores, alertas, gerado_em), self.arquivo_painel)
+        dados = montar_painel(indicadores, alertas, gerado_em, por_desfecho, self.simulacao)
+        gravar_painel(dados, self.arquivo_painel)
         gravar_alertas_csv(alertas, self.arquivo_alertas, gerado_em)
 
         linhas = ["", "Relatório da rodada", f"{'vara':30s} {'válidos':>8s} {'% fora':>7s} "
                   f"{'mediana h':>9s} {'ref %':>6s}"]
         for vara, n, pct, mediana, ref in indicadores:
             linhas.append(f"{vara:30s} {n:8d} {fmt(pct):>7s} {fmt(mediana):>9s} {fmt(ref):>6s}")
+        linhas.append(f"\n{'desfecho':30s} {'válidos':>8s} {'% fora':>7s} {'mediana h':>9s}")
+        for desfecho, n, pct, mediana in por_desfecho:
+            linhas.append(f"{desfecho:30s} {n:8d} {fmt(pct):>7s} {fmt(mediana):>9s}")
         linhas.append(f"Alertas: {len(alertas)}")
         for vara, pct, limite, n in alertas:
             linhas.append(f"  {vara}: {pct}% fora do prazo (limite {limite}%, {n} processos)")

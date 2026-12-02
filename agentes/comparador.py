@@ -7,6 +7,8 @@ Planos:    guardar cada resultado_prazo; quando tiver n_esperado resultados,
            calcular os indicadores (nucleo.indicadores) por vara e por desfecho
 Envia:     tell Belief("indicador", (vara, n_validos, pct_fora, mediana_h, referencia_pct))
            -> Alerta e Gestor
+           tell Belief("indicador_desfecho", (desfecho, n_validos, pct_fora, mediana_h))
+           -> Gestor (sempre 3: concedida, concedida_em_parte, nao_concedida)
            tell Belief("fim_indicadores", n_varas) -> Alerta e Gestor (avisa que a rodada acabou)
 referencia_pct = percentil das varas, usado pelo Alerta no modo "relativo".
 
@@ -22,7 +24,7 @@ import threading
 from maspy import Agent, Any, Belief, Goal, gain, pl, tell
 
 import config
-from nucleo.indicadores import indicadores_por_vara
+from nucleo.indicadores import indicadores_por_desfecho, indicadores_por_vara
 
 DESTINOS = ["Alerta", "Gestor"]
 
@@ -57,11 +59,15 @@ class Comparador(Agent):
             if self.esperados is None or self.recebidos < self.esperados:
                 return  # ainda faltam resultados: espera o próximo
             self.recebidos, self.esperados = 0, None
-            indicadores = indicadores_por_vara(list(self.resultados.values()))
+            resultados = list(self.resultados.values())
+            indicadores = indicadores_por_vara(resultados)
+            por_desfecho = indicadores_por_desfecho(resultados)
             n_processos = len(self.resultados)
         for indicador in indicadores:
             for destino in DESTINOS:
                 self.send(destino, tell, Belief("indicador", indicador))
+        for indicador in por_desfecho:
+            self.send("Gestor", tell, Belief("indicador_desfecho", indicador))
         for destino in DESTINOS:
             self.send(destino, tell, Belief("fim_indicadores", len(indicadores)))
         self.print(f"indicadores enviados: {len(indicadores)} varas, {n_processos} processos")

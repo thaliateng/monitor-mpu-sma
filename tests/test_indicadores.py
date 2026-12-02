@@ -1,11 +1,11 @@
 """Testes dos indicadores por vara com resultados FICTÍCIOS."""
 import config
-from nucleo.indicadores import indicadores_por_vara, percentil
+from nucleo.indicadores import indicadores_por_desfecho, indicadores_por_vara, percentil
 
 
-def res(vara, horas, status):
+def res(vara, horas, status, codigo=15486):
     """Um resultado_prazo fictício: (numero_processo, vara, horas, codigo, status)."""
-    return ("FICTICIO", vara, horas, 15486, status)
+    return ("FICTICIO", vara, horas, codigo, status)
 
 
 def test_percentual_fora_e_mediana(monkeypatch):
@@ -64,6 +64,26 @@ def test_sem_varas_elegiveis_referencia_none(monkeypatch):
 def test_vara_nao_informada():
     (indicador,) = indicadores_por_vara([res(None, 10.0, "no_prazo")])
     assert indicador[0] == "(vara não informada)"
+
+
+def test_por_desfecho_junta_codigos_antigos_e_novos():
+    resultados = [
+        res("Vara A", 10.0, "no_prazo", 15486),   # concedida (novo)
+        res("Vara B", 60.0, "fora", 11423),       # concedida (antigo)
+        res("Vara A", 20.0, "no_prazo", 15488),   # não concedida
+        res("Vara A", None, "sem_dados", 15487),  # não entra: não é válido
+        res("Vara A", None, "declinio", 941),     # não entra: 941 não é desfecho
+    ]
+    assert indicadores_por_desfecho(resultados) == [
+        ("concedida", 2, 50.0, 35.0),
+        ("concedida_em_parte", 0, None, None),
+        ("nao_concedida", 1, 0.0, 20.0),
+    ]
+
+
+def test_por_desfecho_sempre_devolve_os_tres():
+    assert [d[0] for d in indicadores_por_desfecho([])] == [
+        "concedida", "concedida_em_parte", "nao_concedida"]
 
 
 def test_percentil_igual_ao_excel():

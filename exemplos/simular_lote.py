@@ -31,6 +31,9 @@ from agentes.gestor import Gestor  # noqa: E402
 from agentes.prazo import AgentePrazo  # noqa: E402
 
 INICIO = dt.datetime(2025, 3, 1, 9, 0)
+# Desfechos variados, misturando códigos novos e antigos:
+# concedida (15486, 11423), em parte (15487), não concedida (15488, 11425)
+CODIGOS_DECISAO = [15486, 15486, 15487, 15488, 11423, 11425]
 
 
 def data(d):
@@ -43,7 +46,8 @@ def processo_ficticio(i, vara, tipo, horas=None):
     conclusao = {"codigo": 51, "dataHora": data(base),
                  "complementosTabelados": [{"nome": "para decisão"}]}
     if tipo == "medido":
-        movimentos = [conclusao, {"codigo": 15486, "dataHora": data(base + dt.timedelta(hours=horas))}]
+        codigo = CODIGOS_DECISAO[i % len(CODIGOS_DECISAO)]
+        movimentos = [conclusao, {"codigo": codigo, "dataHora": data(base + dt.timedelta(hours=horas))}]
     elif tipo == "declinio":
         movimentos = [conclusao, {"codigo": 941, "dataHora": data(base + dt.timedelta(hours=5))}]
     else:  # sem_dados: decisão sem conclusão para decisão antes
@@ -89,5 +93,6 @@ if __name__ == "__main__":
     Gestor(
         arquivo_painel=PASTA_SIMULACAO / "dados.json",
         arquivo_alertas=PASTA_SIMULACAO / "alertas.csv",
+        simulacao=True,
     )
     Admin().start_system()
