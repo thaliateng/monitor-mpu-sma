@@ -1,9 +1,11 @@
 """Baixa uma amostra do TJPR e salva 10 processos variados como casos de teste.
 
-Uso:  python exemplos/salvar_amostra.py
+Uso:  python exemplos/salvar_amostra.py                 (tudo)
+      python exemplos/salvar_amostra.py --so-contagem   (só as contagens, rápido)
 
 O que faz:
-1. conta quantos processos de MPU existem no TJPR desde DATA_INICIO, por classe;
+1. conta quantos processos de MPU existem no TJPR desde DATA_INICIO, por classe,
+   e também no TJSC e no TJRS (só a contagem, para escolher o 2º tribunal);
 2. percorre até 300 processos com paginar();
 3. escolhe 10 casos variados e grava cada um em tests/dados/<numeroProcesso>.json;
 4. mostra quais tipos de caso achou e quais faltaram;
@@ -23,6 +25,7 @@ from datajud.cliente import buscar, paginar  # noqa: E402
 from datajud.datas import complementos, ler_data  # noqa: E402
 
 TRIBUNAL = "tjpr"
+TRIBUNAIS_CANDIDATOS = ["tjsc", "tjrs"]  # só contagem, para escolher o 2º tribunal
 LIMITE_AMOSTRA = 300
 QTD_CASOS = 10
 PASTA_DADOS = RAIZ / "tests" / "dados"
@@ -40,9 +43,14 @@ TIPOS = {
 }
 
 
-def contar_por_classe():
-    """Pergunta à API só o TOTAL (size=0 = não manda processos; track_total_hits = conta tudo)."""
-    print(f"Total de processos de MPU no {TRIBUNAL.upper()} ajuizados desde {config.DATA_INICIO}:")
+def contar_por_classe(tribunal):
+    """Pergunta à API só o TOTAL (size=0 = não manda processos; track_total_hits = conta tudo).
+
+    Se der erro de acesso ou o total for 0, avisa: provavelmente os processos de MPU
+    desse tribunal estão em segredo de justiça (não aparecem na API pública).
+    """
+    print(f"Total de processos de MPU no {tribunal.upper()} ajuizados desde {config.DATA_INICIO}:")
+    soma = 0
     for codigo in config.CLASSES_MPU:
         corpo = {
             "size": 0,
@@ -52,8 +60,18 @@ def contar_por_classe():
                 {"range": {"dataAjuizamento": {"gte": config.DATA_INICIO}}},
             ]}},
         }
-        total = buscar(TRIBUNAL, corpo)["total"]["value"]
+        try:
+            total = buscar(tribunal, corpo)["total"]["value"]
+        except Exception as erro:  # noqa: BLE001 - queremos avisar e seguir para o próximo
+            print(f"  classe {codigo}: ERRO ({type(erro).__name__}: {str(erro)[:120]})")
+            print("  AVISO: erro de acesso. Os processos podem estar em segredo de justiça "
+                  "ou a API está indisponível.")
+            continue
+        soma += total
         print(f"  classe {codigo}: {total}")
+    if soma == 0:
+        print(f"  AVISO: nenhum processo de MPU no {tribunal.upper()}. Provavelmente estão "
+              "em segredo de justiça (ou a consulta falhou).")
 
 
 def tipos_do_processo(proc):
@@ -117,7 +135,11 @@ def escolher_casos(processos):
 
 
 def main():
-    contar_por_classe()
+    for tribunal in [TRIBUNAL] + TRIBUNAIS_CANDIDATOS:
+        contar_por_classe(tribunal)
+        print()
+    if "--so-contagem" in sys.argv:
+        return
 
     print(f"\nPercorrendo até {LIMITE_AMOSTRA} processos com paginar()...")
     processos = list(islice(paginar(TRIBUNAL), LIMITE_AMOSTRA))

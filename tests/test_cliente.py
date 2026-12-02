@@ -75,6 +75,35 @@ def test_processo_reduzido_aos_campos_combinados(monkeypatch):
     assert "campoQueNaoUsamos" not in proc
 
 
+def test_paginar_repassa_o_tribunal(monkeypatch):
+    tribunais = []
+    monkeypatch.setattr(cliente, "buscar", lambda tribunal, corpo: tribunais.append(tribunal) or {"hits": []})
+    list(cliente.paginar("tjsc"))
+    assert tribunais == ["tjsc"]
+
+
+def test_buscar_monta_url_do_tribunal(monkeypatch):
+    urls = []
+
+    class RespostaFalsa:
+        status_code = 200
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"hits": {"hits": []}}
+
+    def post_falso(url, **kwargs):
+        urls.append(url)
+        return RespostaFalsa()
+
+    monkeypatch.setattr(cliente.requests, "post", post_falso)
+    monkeypatch.setattr(config, "PAUSA_ENTRE_CHAMADAS_S", 0)
+    cliente.buscar("tjrs", {})
+    assert urls == ["https://api-publica.datajud.cnj.jus.br/api_publica_tjrs/_search"]
+
+
 def test_filtros_da_consulta(monkeypatch):
     pedidos = api_falsa(monkeypatch, [[]])
     list(cliente.paginar("tjpr"))
