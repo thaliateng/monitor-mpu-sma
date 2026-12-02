@@ -11,12 +11,17 @@ Varas fictícias e o que se espera delas (modo absoluto, limite de 30%):
 - Vara Fictícia B: 12 processos medidos, 6 fora do prazo (50%)   -> ALERTA
                    + 1 sem dados (fica fora da conta)
 - Vara Fictícia C: 3 processos, todos fora (100%), mas menos de 10 válidos -> sem alerta
+
+O Gestor grava em saida/simulacao/ (fora do GitHub), NUNCA em docs/painel/:
+dados fictícios não podem aparecer no painel público.
 """
 import datetime as dt
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+PASTA_SIMULACAO = RAIZ / "saida" / "simulacao"
 
 from maspy import Admin, Agent, Belief, Goal, gain, pl, tell  # noqa: E402
 
@@ -81,5 +86,8 @@ if __name__ == "__main__":
     AgentePrazo()
     Comparador()
     Alerta()
-    Gestor()
+    Gestor(
+        arquivo_painel=PASTA_SIMULACAO / "dados.json",
+        arquivo_alertas=PASTA_SIMULACAO / "alertas.csv",
+    )
     Admin().start_system()

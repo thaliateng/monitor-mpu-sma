@@ -5,21 +5,108 @@ Recebe:    indicador (todas as varas) e alerta (varas acima do limite)
 Ação:      atualiza docs/painel/dados.json, que o dashboard público lê,
            e grava saida/alertas.csv
 
-Versão mínima (E4): junta indicadores e alertas da rodada e imprime um relatório.
 A rodada termina quando chegaram fim_indicadores (do Comparador) e fim_alertas
-(do Alerta) e todas as mensagens anunciadas por eles.
-TODO (E7): gravar o painel e o CSV em vez de só imprimir.
+(do Alerta) e todas as mensagens anunciadas por eles. Aí o Gestor publica.
+
+As funções de montar e gravar ficam fora da classe para poderem ser testadas sem MASPY.
 """
+import csv
+import datetime as dt
+import json
+import os
 import threading
+from pathlib import Path
 
 from maspy import Agent, Any, Belief, gain, pl
 
 import config
 
+RAIZ = Path(config.__file__).resolve().parent
+PAINEL_PADRAO = RAIZ / config.ARQUIVO_PAINEL
+ALERTAS_PADRAO = RAIZ / config.PASTA_SAIDA / "alertas.csv"
+COLUNAS_CSV = ["gerado_em", "vara", "pct_fora", "limite", "n_validos"]
+
+
+def montar_painel(indicadores, alertas, gerado_em):
+    """Monta o conteúdo do dados.json (um dicionário) a partir da rodada.
+
+    indicadores: lista de (vara, n_validos, pct_fora, mediana_h, referencia_pct)
+    alertas:     lista de (vara, pct_fora, limite, n_validos)
+    """
+    varas_com_alerta = {a[0] for a in alertas}
+    return {
+        "gerado_em": gerado_em,
+        "tribunais": config.TRIBUNAIS,
+        "data_inicio": config.DATA_INICIO,
+        "prazo_legal_h": config.PRAZO_LEGAL_H,
+        "modo_alerta": config.MODO_ALERTA,
+        "limite_pct_fora": config.LIMITE_PCT_FORA,
+        "percentil_referencia": config.PERCENTIL_REFERENCIA,
+        "min_processos_vara": config.MIN_PROCESSOS_VARA,
+        "resumo": {
+            "n_varas": len(indicadores),
+            "n_varas_com_alerta": len(varas_com_alerta),
+            "n_processos_validos": sum(i[1] for i in indicadores),
+        },
+        "varas": [
+            {
+                "vara": vara,
+                "n_validos": n,
+                "pct_fora": pct,
+                "mediana_h": mediana,
+                "referencia_pct": ref,
+                "alerta": vara in varas_com_alerta,
+            }
+            for vara, n, pct, mediana, ref in sorted(indicadores)
+        ],
+        "alertas": [
+            {"vara": vara, "pct_fora": pct, "limite": limite, "n_validos": n}
+            for vara, pct, limite, n in sorted(alertas)
+        ],
+    }
+
+
+def gravar_painel(dados, caminho):
+    """Grava o dados.json de forma segura.
+
+    Escreve primeiro num arquivo temporário e só depois troca pelo definitivo: assim o
+    painel nunca lê um arquivo pela metade.
+    """
+    caminho = Path(caminho)
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    temporario = caminho.with_suffix(".tmp")
+    temporario.write_text(json.dumps(dados, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(temporario, caminho)
+
+
+def gravar_alertas_csv(alertas, caminho, gerado_em):
+    """Acrescenta os alertas da rodada ao CSV (um histórico: uma linha por alerta por rodada).
+
+    Formato pensado para abrir direto no Excel em português: separador ";", vírgula
+    decimal e codificação UTF-8 com BOM (para os acentos aparecerem certos).
+    """
+    caminho = Path(caminho)
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    novo = not caminho.exists()
+    with open(caminho, "a", newline="", encoding="utf-8-sig" if novo else "utf-8") as f:
+        escritor = csv.writer(f, delimiter=";")
+        if novo:
+            escritor.writerow(COLUNAS_CSV)
+        for vara, pct, limite, n in sorted(alertas):
+            escritor.writerow([gerado_em, vara, decimal_br(pct), decimal_br(limite), n])
+
+
+def decimal_br(valor):
+    return "" if valor is None else str(valor).replace(".", ",")
+
 
 class Gestor(Agent):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, arquivo_painel=PAINEL_PADRAO, arquivo_alertas=ALERTAS_PADRAO, **kwargs):
+        """arquivo_painel / arquivo_alertas: onde gravar (a simulação usa outra pasta,
+        para dados fictícios nunca irem para o painel público)."""
         super().__init__(*args, **kwargs)
+        self.arquivo_painel = Path(arquivo_painel)
+        self.arquivo_alertas = Path(arquivo_alertas)
         self.trava = threading.Lock()
         self.indicadores = []
         self.alertas = []
@@ -55,7 +142,7 @@ class Gestor(Agent):
         self.verificar_fim()
 
     def verificar_fim(self):
-        """Quando a rodada estiver completa, publica o relatório."""
+        """Quando a rodada estiver completa, publica."""
         with self.trava:
             if self.n_varas is None or self.n_alertas is None:
                 return
@@ -69,7 +156,11 @@ class Gestor(Agent):
             self.stop_cycle()
 
     def publicar(self, indicadores, alertas):
-        """E4: imprime o relatório. E7: vai gravar o painel e o CSV."""
+        """Grava o painel e o CSV de alertas e imprime um relatório curto."""
+        gerado_em = dt.datetime.now().isoformat(timespec="seconds")
+        gravar_painel(montar_painel(indicadores, alertas, gerado_em), self.arquivo_painel)
+        gravar_alertas_csv(alertas, self.arquivo_alertas, gerado_em)
+
         linhas = ["", "Relatório da rodada", f"{'vara':30s} {'válidos':>8s} {'% fora':>7s} "
                   f"{'mediana h':>9s} {'ref %':>6s}"]
         for vara, n, pct, mediana, ref in indicadores:
@@ -77,8 +168,18 @@ class Gestor(Agent):
         linhas.append(f"Alertas: {len(alertas)}")
         for vara, pct, limite, n in alertas:
             linhas.append(f"  {vara}: {pct}% fora do prazo (limite {limite}%, {n} processos)")
+        linhas.append(f"Painel gravado em: {caminho_curto(self.arquivo_painel)}")
+        linhas.append(f"Alertas gravados em: {caminho_curto(self.arquivo_alertas)}")
         self.print("\n".join(linhas))
 
 
 def fmt(valor):
     return "-" if valor is None else str(valor)
+
+
+def caminho_curto(caminho):
+    """Caminho relativo à pasta do projeto, quando possível (mais fácil de ler)."""
+    try:
+        return str(Path(caminho).resolve().relative_to(RAIZ))
+    except ValueError:
+        return str(caminho)
