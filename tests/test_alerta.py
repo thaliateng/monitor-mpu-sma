@@ -1,4 +1,5 @@
 """Testes da regra do Agente Alerta e do sistema inteiro com dados fictícios."""
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -45,9 +46,12 @@ def test_sem_numeros_nao_alerta(monkeypatch):
 
 def test_sistema_inteiro_com_lote_ficticio():
     """Roda exemplos/simular_lote.py (todos os agentes MASPY) e confere o relatório final."""
+    # PYTHONIOENCODING: força a simulação a imprimir em UTF-8 em qualquer terminal
+    # (no Windows, alguns terminais usam outra codificação e o "í" de "Fictícia" quebraria a leitura)
     saida = subprocess.run(
         [sys.executable, str(RAIZ / "exemplos" / "simular_lote.py")],
         capture_output=True, text=True, encoding="utf-8", timeout=60, cwd=RAIZ,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
     ).stdout
     assert "Ending MASPY Program" in saida            # o sistema terminou sozinho
     assert "Alertas: 1" in saida
