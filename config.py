@@ -25,7 +25,8 @@ MAX_PROCESSOS_POR_LOTE = 2000 # teto por rodada (None = sem teto)
 # --- Modo contínuo ----------------------------------------------------------
 MODO_CONTINUO = False         # True: o Coletor volta a consultar de tempos em tempos
 INTERVALO_COLETA_S = 24 * 3600  # 1 dia (as remessas do DataJud são mensais/diárias)
-ARQUIVO_ESTADO = "saida/estado_coleta.json"  # guarda a última atualização já lida
+# A data da última atualização já lida fica na memória do Coletor: a 1ª coleta de cada
+# execução é sempre completa (o Comparador começa vazio), então não precisa de arquivo.
 
 # --- Códigos da TPU ---------------------------------------------------------
 COD_CONCLUSAO = 51            # só conta se o complemento tiver "decis" (conclusão para decisão)

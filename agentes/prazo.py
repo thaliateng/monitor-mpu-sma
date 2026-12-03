@@ -10,6 +10,10 @@ Envia:     tell Belief("resultado_prazo", (numero_processo, vara, horas, codigo,
 Atenção (MASPY): quem recebe uma tupla de 5 valores precisa do padrão
 Belief("resultado_prazo", (Any, Any, Any, Any, Any)).
 
+Com mais de um tribunal há um Coletor por tribunal, e cada um manda o seu fim_lote.
+A rodada só fecha quando chegou o fim_lote de TODOS (n_coletores); aí o pedido de
+consolidação vai ao Comparador com a soma dos lotes.
+
 Dois cuidados por causa do MASPY:
 - os planos rodam em paralelo (vários processos ao mesmo tempo), então o fim_lote pode
   ser tratado antes de todos os processos. Por isso contamos os avaliados e só paramos
@@ -26,11 +30,15 @@ from nucleo.prazo import avaliar_processo
 
 
 class AgentePrazo(Agent):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, n_coletores=None, **kwargs):
+        """n_coletores: quantos Coletores mandam fim_lote por rodada (padrão: um por tribunal)."""
         super().__init__(*args, **kwargs)
+        self.n_coletores = n_coletores or len(config.TRIBUNAIS)
         self.trava = threading.Lock()  # protege os contadores (planos rodam em paralelo)
-        self.avaliados = 0             # processos avaliados neste lote
-        self.esperados = None          # tamanho do lote, conhecido quando chega fim_lote
+        self.avaliados = 0             # processos avaliados nesta rodada
+        self.fins = 0                  # quantos fim_lote já chegaram nesta rodada
+        self.soma_lotes = 0            # soma dos lotes anunciados nesses fim_lote
+        self.esperados = None          # total da rodada, conhecido quando chegam todos os fim_lote
 
     @pl(gain, Belief("processo", Any))
     def avaliar(self, src, processo):
@@ -44,11 +52,18 @@ class AgentePrazo(Agent):
 
     @pl(gain, Belief("fim_lote", Any))
     def fim_lote(self, src, n_processos):
-        """O Coletor terminou: pede ao Comparador que consolide quando tiver n resultados."""
-        self.send("Comparador", achieve, Goal("consolidar", n_processos))
+        """Um Coletor terminou. Quando todos terminarem, pede ao Comparador que consolide
+        quando tiver a soma dos lotes."""
         self.rm(Belief("fim_lote", n_processos, src))
         with self.trava:
-            self.esperados = n_processos
+            self.fins += 1
+            self.soma_lotes += n_processos
+            if self.fins < self.n_coletores:
+                return  # ainda falta o fim_lote de algum Coletor
+            total = self.soma_lotes
+            self.fins, self.soma_lotes = 0, 0
+            self.esperados = total
+        self.send("Comparador", achieve, Goal("consolidar", total))
         self.verificar_fim()
 
     def verificar_fim(self):
