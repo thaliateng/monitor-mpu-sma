@@ -27,7 +27,7 @@ def processo_ficticio(i, vara, tipo, horas=None, tribunal="tjpr"):
 
     O número leva a sigla do tribunal para não repetir quando há mais de um Coletor.
     """
-    base = INICIO + dt.timedelta(days=i)
+    base = INICIO + dt.timedelta(days=6 * i)  # espalha os pedidos de março a agosto de 2025
     conclusao = {"codigo": 51, "dataHora": data(base),
                  "complementosTabelados": [{"nome": "para decisão"}]}
     if tipo == "medido":
@@ -39,7 +39,7 @@ def processo_ficticio(i, vara, tipo, horas=None, tribunal="tjpr"):
         movimentos = [{"codigo": 15486, "dataHora": data(base)}]
     return {
         "numeroProcesso": f"FICTICIO-{tribunal.upper()}-{i:03d}",
-        "tribunal": "FICTICIO",
+        "tribunal": tribunal.upper(),
         "orgaoJulgador": {"nome": vara},
         "classe": {"codigo": 1268},
         "movimentos": movimentos,

@@ -86,6 +86,11 @@ def test_sistema_com_dois_coletores(tmp_path):
     assert dados["simulacao"] is True
     assert dados["resumo"]["n_processos_validos"] == 2 * 27  # 29 por tribunal, menos 2 fora da conta
     assert dados["resumo"]["n_varas_com_alerta"] == 1        # só a Vara Fictícia B
+    # lista para os filtros do painel: um item por processo medido, dos 2 tribunais, sem número
+    processos = dados["processos"]
+    assert len(processos) == 54
+    assert {p["tribunal"] for p in processos} == {"TJPR", "TJSC"}
+    assert all(set(p) == {"tribunal", "vara", "data", "horas", "status", "desfecho"} for p in processos)
 
 
 def test_sistema_inteiro_pelo_caminho_da_api(tmp_path):

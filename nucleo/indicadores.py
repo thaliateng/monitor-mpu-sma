@@ -1,7 +1,8 @@
 """Cálculo dos indicadores por vara e por desfecho (sem MASPY). Etapa E3.
 
-Entrada: lista de resultado_prazo, cada um (numero_processo, vara, horas, codigo, status),
-como sai de nucleo.prazo.avaliar_processo().
+Entrada: lista de resultado_prazo, cada um
+(numero_processo, vara, horas, codigo, status, tribunal, data_conclusao),
+como sai de nucleo.prazo.avaliar_processo(). Os cálculos usam só os 5 primeiros campos.
 
 Saída: um indicador por vara, (vara, n_validos, pct_fora, mediana_h, referencia_pct):
 - n_validos: processos com prazo medido (status "no_prazo" ou "fora");
@@ -101,3 +102,27 @@ def indicadores_por_desfecho(resultados):
         if desfecho in grupos:
             grupos[desfecho].append(resultado)
     return [(desfecho, *resumo_da_vara(grupos[desfecho])) for desfecho in DESFECHOS]
+
+
+def medicoes_para_painel(resultados):
+    """Lista dos processos com prazo medido, para os filtros do painel.
+
+    Só entram os válidos (no_prazo / fora) e SEM o número do processo: o painel público
+    recebe apenas tribunal, vara, data da conclusão para decisão, horas, status e desfecho.
+    Com isso o painel recalcula os números quando alguém filtra por tribunal ou período.
+    Ordem fixa (tribunal, vara, data, horas), para o arquivo não mudar à toa entre rodadas.
+    """
+    lista = [
+        {
+            "tribunal": r[5],
+            "vara": r[1] or SEM_VARA,
+            "data": r[6],
+            "horas": r[2],
+            "status": r[4],
+            "desfecho": config.DESFECHO_POR_CODIGO.get(r[3]),
+        }
+        for r in resultados
+        if r[4] in VALIDOS
+    ]
+    lista.sort(key=lambda m: (m["tribunal"] or "", m["vara"], m["data"] or "", m["horas"]))
+    return lista

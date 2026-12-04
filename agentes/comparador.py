@@ -9,6 +9,8 @@ Envia:     tell Belief("indicador", (vara, n_validos, pct_fora, mediana_h, refer
            -> Alerta e Gestor
            tell Belief("indicador_desfecho", (desfecho, n_validos, pct_fora, mediana_h))
            -> Gestor (sempre 3: concedida, concedida_em_parte, nao_concedida)
+           tell Belief("medicoes", {"processos": [...]}) -> Gestor (processos medidos, SEM o
+           número, para os filtros do painel; ver nucleo.indicadores.medicoes_para_painel)
            tell Belief("fim_indicadores", n_varas) -> Alerta e Gestor (avisa que a rodada acabou)
 referencia_pct = percentil das varas, usado pelo Alerta no modo "relativo".
 
@@ -24,7 +26,7 @@ import threading
 from maspy import Agent, Any, Belief, Goal, gain, pl, tell
 
 import config
-from nucleo.indicadores import indicadores_por_desfecho, indicadores_por_vara
+from nucleo.indicadores import indicadores_por_desfecho, indicadores_por_vara, medicoes_para_painel
 
 DESTINOS = ["Alerta", "Gestor"]
 
@@ -37,7 +39,7 @@ class Comparador(Agent):
         self.recebidos = 0      # resultados recebidos nesta rodada
         self.esperados = None   # n_esperado, conhecido quando chega o objetivo consolidar
 
-    @pl(gain, Belief("resultado_prazo", (Any, Any, Any, Any, Any)))
+    @pl(gain, Belief("resultado_prazo", (Any, Any, Any, Any, Any, Any, Any)))
     def receber(self, src, resultado):
         """Guarda o resultado (substituindo o anterior do mesmo processo)."""
         self.rm(Belief("resultado_prazo", resultado, src))
@@ -62,12 +64,14 @@ class Comparador(Agent):
             resultados = list(self.resultados.values())
             indicadores = indicadores_por_vara(resultados)
             por_desfecho = indicadores_por_desfecho(resultados)
+            medicoes = {"processos": medicoes_para_painel(resultados)}
             n_processos = len(self.resultados)
         for indicador in indicadores:
             for destino in DESTINOS:
                 self.send(destino, tell, Belief("indicador", indicador))
         for indicador in por_desfecho:
             self.send("Gestor", tell, Belief("indicador_desfecho", indicador))
+        self.send("Gestor", tell, Belief("medicoes", medicoes))
         for destino in DESTINOS:
             self.send(destino, tell, Belief("fim_indicadores", len(indicadores)))
         self.print(f"indicadores enviados: {len(indicadores)} varas, {n_processos} processos")

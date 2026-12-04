@@ -54,15 +54,19 @@ def e_decisao_sobre_medida(mov):
 def avaliar_processo(processo):
     """Mede o prazo de decisão de UM processo.
 
-    Devolve a tupla (numero_processo, vara, horas, codigo, status):
+    Devolve a tupla (numero_processo, vara, horas, codigo, status, tribunal, data_conclusao):
     - numero_processo: o número do processo no DataJud;
     - vara: nome do órgão julgador;
     - horas: horas entre a conclusão para decisão e a decisão (None se não deu para medir);
     - codigo: código TPU da decisão (941 no caso de declínio; None se não houve decisão);
-    - status: "no_prazo", "fora", "declinio" ou "sem_dados".
+    - status: "no_prazo", "fora", "declinio" ou "sem_dados";
+    - tribunal: sigla do tribunal, em maiúsculas (ex.: "TJPR");
+    - data_conclusao: dia ("AAAA-MM-DD") da conclusão para decisão em que as 48 h começaram
+      a contar (None se não houver). É a data que o painel usa no filtro de período.
     """
     numero = processo.get("numeroProcesso")
     vara = (processo.get("orgaoJulgador") or {}).get("nome")
+    tribunal = (processo.get("tribunal") or "").upper() or None
     movimentos = movimentos_em_ordem(processo)
 
     # Fim da contagem: a 1ª decisão sobre a medida.
@@ -70,24 +74,28 @@ def avaliar_processo(processo):
     data_decisao = decisao[0] if decisao else None
     codigo = decisao[1]["codigo"] if decisao else None
 
+    # Início da contagem: o 1º 51 "para decisão" (até o momento da decisão, se houver).
+    inicio = next(
+        (d for d, m in movimentos
+         if e_conclusao_para_decisao(m) and (data_decisao is None or d <= data_decisao)),
+        None,
+    )
+    data_conclusao = inicio.date().isoformat() if inicio else None
+
+    def resultado(horas, codigo_final, status):
+        return (numero, vara, horas, codigo_final, status, tribunal, data_conclusao)
+
     # Declínio antes da decisão (ou declínio sem decisão): fica fora da conta.
     declinou = any(
         m.get("codigo") == config.COD_DECLINIO and (data_decisao is None or d < data_decisao)
         for d, m in movimentos
     )
     if declinou:
-        return (numero, vara, None, config.COD_DECLINIO, STATUS_DECLINIO)
+        return resultado(None, config.COD_DECLINIO, STATUS_DECLINIO)
 
-    if decisao is None:
-        return (numero, vara, None, None, STATUS_SEM_DADOS)
-
-    # Início da contagem: o 1º 51 "para decisão" até o momento da decisão.
-    inicio = next(
-        (d for d, m in movimentos if e_conclusao_para_decisao(m) and d <= data_decisao), None
-    )
-    if inicio is None:
-        return (numero, vara, None, codigo, STATUS_SEM_DADOS)
+    if decisao is None or inicio is None:
+        return resultado(None, codigo, STATUS_SEM_DADOS)
 
     horas = (data_decisao - inicio).total_seconds() / 3600
     status = STATUS_NO_PRAZO if horas <= config.PRAZO_LEGAL_H else STATUS_FORA
-    return (numero, vara, round(horas, 2), codigo, status)
+    return resultado(round(horas, 2), codigo, status)

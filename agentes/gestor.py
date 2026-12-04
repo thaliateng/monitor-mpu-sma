@@ -1,13 +1,14 @@
 """Agente Gestor (reativo). Etapa E7.
 
 Representa a Coordenadoria da Mulher / o público.
-Recebe:    indicador (todas as varas), indicador_desfecho (os 3 desfechos)
+Recebe:    indicador (todas as varas), indicador_desfecho (os 3 desfechos),
+           medicoes (processos medidos, sem número, para os filtros do painel)
            e alerta (varas acima do limite)
 Ação:      atualiza docs/painel/dados.json, que o dashboard público lê,
            e grava saida/alertas.csv
 
 A rodada termina quando chegaram fim_indicadores (do Comparador) e fim_alertas
-(do Alerta) e todas as mensagens anunciadas por eles. Aí o Gestor publica.
+(do Alerta), a lista de medicoes e todas as mensagens anunciadas por eles. Aí o Gestor publica.
 
 As funções de montar e gravar ficam fora da classe para poderem ser testadas sem MASPY.
 """
@@ -29,13 +30,15 @@ ALERTAS_PADRAO = RAIZ / config.PASTA_SAIDA / "alertas.csv"
 COLUNAS_CSV = ["gerado_em", "vara", "pct_fora", "limite", "n_validos"]
 
 
-def montar_painel(indicadores, alertas, gerado_em, por_desfecho=(), simulacao=False):
+def montar_painel(indicadores, alertas, gerado_em, por_desfecho=(), simulacao=False, processos=()):
     """Monta o conteúdo do dados.json (um dicionário) a partir da rodada.
 
     indicadores:  lista de (vara, n_validos, pct_fora, mediana_h, referencia_pct)
     alertas:      lista de (vara, pct_fora, limite, n_validos)
     por_desfecho: lista de (desfecho, n_validos, pct_fora, mediana_h)
     simulacao:    True quando os dados são fictícios (o painel mostra um aviso)
+    processos:    lista de dicionários de nucleo.indicadores.medicoes_para_painel()
+                  (sem número do processo); o painel usa nos filtros de tribunal e período
     """
     ordem = {d: i for i, d in enumerate(DESFECHOS)}
     varas_com_alerta = {a[0] for a in alertas}
@@ -73,6 +76,7 @@ def montar_painel(indicadores, alertas, gerado_em, por_desfecho=(), simulacao=Fa
             {"desfecho": desfecho, "n_validos": n, "pct_fora": pct, "mediana_h": mediana}
             for desfecho, n, pct, mediana in sorted(por_desfecho, key=lambda d: ordem.get(d[0], 99))
         ],
+        "processos": list(processos),
     }
 
 
@@ -124,6 +128,7 @@ class Gestor(Agent):
         self.indicadores = []
         self.por_desfecho = []  # sempre chegam len(DESFECHOS) por rodada
         self.alertas = []
+        self.medicoes = None    # lista de processos medidos (chega uma vez por rodada)
         self.n_varas = None     # anunciado pelo Comparador (fim_indicadores)
         self.n_alertas = None   # anunciado pelo Alerta (fim_alertas)
 
@@ -139,6 +144,13 @@ class Gestor(Agent):
         self.rm(Belief("indicador_desfecho", indicador, src))
         with self.trava:
             self.por_desfecho.append(indicador)
+        self.verificar_fim()
+
+    @pl(gain, Belief("medicoes", Any))
+    def receber_medicoes(self, src, medicoes):
+        self.rm(Belief("medicoes", medicoes, src))
+        with self.trava:
+            self.medicoes = medicoes["processos"]
         self.verificar_fim()
 
     @pl(gain, Belief("alerta", (Any, Any, Any, Any)))
@@ -165,23 +177,24 @@ class Gestor(Agent):
     def verificar_fim(self):
         """Quando a rodada estiver completa, publica."""
         with self.trava:
-            if self.n_varas is None or self.n_alertas is None:
+            if self.n_varas is None or self.n_alertas is None or self.medicoes is None:
                 return
             if (len(self.indicadores) < self.n_varas or len(self.alertas) < self.n_alertas
                     or len(self.por_desfecho) < len(DESFECHOS)):
                 return
             indicadores, alertas = sorted(self.indicadores), sorted(self.alertas)
-            por_desfecho = self.por_desfecho
-            self.indicadores, self.alertas, self.por_desfecho = [], [], []
+            por_desfecho, medicoes = self.por_desfecho, self.medicoes
+            self.indicadores, self.alertas, self.por_desfecho, self.medicoes = [], [], [], None
             self.n_varas, self.n_alertas = None, None
-        self.publicar(indicadores, alertas, por_desfecho)
+        self.publicar(indicadores, alertas, por_desfecho, medicoes)
         if not config.MODO_CONTINUO:
             self.stop_cycle()
 
-    def publicar(self, indicadores, alertas, por_desfecho):
+    def publicar(self, indicadores, alertas, por_desfecho, medicoes=()):
         """Grava o painel e o CSV de alertas e imprime um relatório curto."""
         gerado_em = dt.datetime.now().isoformat(timespec="seconds")
-        dados = montar_painel(indicadores, alertas, gerado_em, por_desfecho, self.simulacao)
+        dados = montar_painel(indicadores, alertas, gerado_em, por_desfecho, self.simulacao,
+                              medicoes)
         gravar_painel(dados, self.arquivo_painel)
         gravar_alertas_csv(alertas, self.arquivo_alertas, gerado_em)
 

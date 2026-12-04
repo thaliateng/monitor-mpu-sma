@@ -4,8 +4,9 @@ from nucleo.indicadores import indicadores_por_desfecho, indicadores_por_vara, p
 
 
 def res(vara, horas, status, codigo=15486):
-    """Um resultado_prazo fictício: (numero_processo, vara, horas, codigo, status)."""
-    return ("FICTICIO", vara, horas, codigo, status)
+    """Um resultado_prazo fictício:
+    (numero_processo, vara, horas, codigo, status, tribunal, data_conclusao)."""
+    return ("FICTICIO", vara, horas, codigo, status, "TJPR", "2025-03-10")
 
 
 def test_percentual_fora_e_mediana(monkeypatch):
@@ -91,3 +92,19 @@ def test_percentil_igual_ao_excel():
     assert percentil([10, 20, 30, 40], 75) == 32.5
     assert percentil([7], 75) == 7
     assert percentil([], 75) is None
+
+
+def test_medicoes_para_painel_sem_numero_e_so_validos():
+    from nucleo.indicadores import medicoes_para_painel
+    resultados = [
+        ("0000001", "Vara B", 60.0, 15488, "fora", "TJSC", "2025-04-02"),
+        ("0000002", "Vara A", 10.0, 11423, "no_prazo", "TJPR", "2025-03-10"),
+        ("0000003", "Vara A", None, 941, "declinio", "TJPR", "2025-03-11"),
+        ("0000004", "Vara A", None, None, "sem_dados", "TJPR", None),
+    ]
+    assert medicoes_para_painel(resultados) == [
+        {"tribunal": "TJPR", "vara": "Vara A", "data": "2025-03-10", "horas": 10.0,
+         "status": "no_prazo", "desfecho": "concedida"},
+        {"tribunal": "TJSC", "vara": "Vara B", "data": "2025-04-02", "horas": 60.0,
+         "status": "fora", "desfecho": "nao_concedida"},
+    ]

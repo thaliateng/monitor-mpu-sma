@@ -4,11 +4,12 @@ Crenças:   processo recebido; prazo legal de 48 h
 Objetivo:  determinar o tempo até a 1ª decisão sobre a medida
 Planos:    @pl(gain, Belief("processo", Any))    -> nucleo.prazo.avaliar_processo()
            @pl(gain, Belief("fim_lote", Any))    -> pede consolidação ao Comparador
-Envia:     tell Belief("resultado_prazo", (numero_processo, vara, horas, codigo, status)) -> Comparador
+Envia:     tell Belief("resultado_prazo",
+                (numero_processo, vara, horas, codigo, status, tribunal, data_conclusao)) -> Comparador
            achieve Goal("consolidar", n_esperado) -> Comparador
 
-Atenção (MASPY): quem recebe uma tupla de 5 valores precisa do padrão
-Belief("resultado_prazo", (Any, Any, Any, Any, Any)).
+Atenção (MASPY): quem recebe uma tupla de 7 valores precisa do padrão
+Belief("resultado_prazo", (Any, Any, Any, Any, Any, Any, Any)).
 
 Com mais de um tribunal há um Coletor por tribunal, e cada um manda o seu fim_lote.
 A rodada só fecha quando chegou o fim_lote de TODOS (n_coletores); aí o pedido de

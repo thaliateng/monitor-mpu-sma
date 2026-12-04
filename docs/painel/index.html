@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Monitor MPU</title>
+<!--
+  Painel público do Monitor multiagente de prazos de MPU (identidade: Brandbook Monitor MPU).
+  Lê o arquivo dados.json desta mesma pasta, gravado pelo agente Gestor.
+  Para ver localmente (o navegador não lê arquivos soltos com fetch):
+    python -m http.server 8000        (na pasta do projeto)
+    http://localhost:8000/docs/painel/
+  Para ver os dados da simulação:
+    http://localhost:8000/docs/painel/?dados=../../saida/simulacao/dados.json
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: painel público sério, lido por gestores e pela banca
+   IDEA o relógio dentro do ♀: cada número responde "decidiu em 48 h?"
+   PICTURE o gráfico de barras por vara, com a linha do limite de alerta
+   COLOUR roxo dominante, lilás de apoio, coral só no alerta (Brandbook Monitor MPU)
+   TYPE Plus Jakarta Sans 800 nos títulos e números, 400/500 no texto
+   LAYOUT faixa roxa no topo; filtros numa linha; números; gráfico por vara ao lado do desfecho; tabela inteira embaixo */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#FBF9FE, #120A1E);
+  --surf: light-dark(#FFFFFF, #1E1430);
+  --ink: light-dark(#1E1530, #F1ECF8);
+  --muted: light-dark(#5F5670, #B7ACC8);
+  --line: light-dark(#E7DFF3, #33264A);
+  --roxo: light-dark(#5A1E96, #B48CF0);
+  --lilas: light-dark(#D9C8F2, #4A3270);
+  --nevoa: light-dark(#F5F0FC, #1A1029);
+  --topo: light-dark(#3D1268, #1E1530);
+  --topo-sub: light-dark(#E6D9FA, #CDBFE2);
+  --alerta: #E0482B;
+  --ok: light-dark(#1F9D74, #3CC497);
+  --aviso: #FFE08A;
+  --aviso-ink: #4A3500;
+  --r-s: 8px; --r-m: 14px; --r-l: 24px; --r-p: 999px;
+  --fonte: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --esmaecer: clamp(200px, 20vw, 300px); /* altura da transição do roxo para o fundo */
+  --respiro: 16px;                       /* espaço acima e abaixo da linha de data do cabeçalho */
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--fonte); overflow-x: clip; }
+.band { padding-left: max(3vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(3vw, 16px, env(safe-area-inset-right, 0px)); }
+button, input, select { font: inherit; color: inherit; }
+
+/* Cabeçalho */
+/* O roxo se dissolve no fundo da página: sem linha reta entre o cabeçalho e o conteúdo */
+.topo { background: linear-gradient(var(--topo) 0, color-mix(in oklab, var(--topo) 100%, var(--bg)) calc(100% - var(--esmaecer) * 1.000), color-mix(in oklab, var(--topo) 97%, var(--bg)) calc(100% - var(--esmaecer) * 0.875), color-mix(in oklab, var(--topo) 89%, var(--bg)) calc(100% - var(--esmaecer) * 0.750), color-mix(in oklab, var(--topo) 76%, var(--bg)) calc(100% - var(--esmaecer) * 0.625), color-mix(in oklab, var(--topo) 59%, var(--bg)) calc(100% - var(--esmaecer) * 0.500), color-mix(in oklab, var(--topo) 41%, var(--bg)) calc(100% - var(--esmaecer) * 0.375), color-mix(in oklab, var(--topo) 24%, var(--bg)) calc(100% - var(--esmaecer) * 0.250), color-mix(in oklab, var(--topo) 10%, var(--bg)) calc(100% - var(--esmaecer) * 0.125), color-mix(in oklab, var(--topo) 0%, var(--bg)) calc(100% - var(--esmaecer) * 0.000)); color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 3vw, 36px)); padding-bottom: calc(var(--respiro) + var(--esmaecer)); }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; margin-bottom: clamp(14px, 2vw, 24px); }
+.marca svg { width: 36px; height: 36px; color: #fff; }
+.titulo { display: flex; align-items: flex-start; gap: 12px; }
+h1 { font-size: clamp(32px, 3.8vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin: 0; }
+.topo .sub { color: var(--topo-sub); font-size: clamp(16px, 1.3vw, 19px); margin: 14px 0 0; max-width: 60ch; }
+.topo .meta { color: var(--topo-sub); font-size: 14px; font-weight: 500; line-height: 1.3; margin: var(--respiro) 0 0; }
+.titulo .info { margin-top: .35em; }
+
+/* Botão de informação (passe o mouse ou toque) */
+.info { flex: none; width: 24px; height: 24px; border-radius: var(--r-p); border: 2px solid currentColor; background: transparent; color: var(--roxo); display: inline-grid; place-items: center; padding: 0; cursor: help; font-weight: 800; font-size: 13px; line-height: 1; vertical-align: middle; }
+.info:hover, .info:focus-visible { background: var(--roxo); color: var(--surf); border-color: var(--roxo); outline: none; }
+.topo .info, .tile.hero .info { color: #fff; }
+.topo .info:hover, .topo .info:focus-visible, .tile.hero .info:hover, .tile.hero .info:focus-visible { background: #fff; color: #3D1268; border-color: #fff; }
+
+main { position: relative; margin-top: calc(-1 * var(--esmaecer)); padding-block: 0 40px; }
+.aviso { background: var(--aviso); color: var(--aviso-ink); border-radius: var(--r-m); padding: 12px 16px; margin-bottom: 16px; font-weight: 600; display: flex; gap: 10px; align-items: center; }
+.aviso svg { width: 20px; height: 20px; flex: none; }
+.card { background: var(--surf); border: 1px solid var(--line); border-radius: var(--r-m); padding: clamp(16px, 1.6vw, 24px); }
+.card-topo { display: flex; align-items: flex-start; gap: 10px; }
+h2 { font-size: 20px; font-weight: 700; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
+.nota { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+
+/* Filtros: uma linha acima dos gráficos */
+.filtros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: end; gap: 12px 16px; margin-bottom: 16px; padding-block: 16px; }
+@media (max-width: 900px) { .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filtros .btn { justify-self: start; } }
+@media (max-width: 480px) { .filtros { grid-template-columns: minmax(0, 1fr); } }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.campo .rot { display: flex; align-items: center; gap: 6px; }
+.campo .info { width: 20px; height: 20px; font-size: 11px; }
+.filtros select, .filtros input { font-size: 16px; color: var(--ink); background: var(--surf); border: 1.5px solid var(--line); border-radius: var(--r-s); padding: 0 12px; height: 44px; width: 100%; }
+.filtros select:focus-visible, .filtros input:focus-visible { outline: 3px solid var(--lilas); outline-offset: 1px; border-color: var(--roxo); }
+.btn { border-radius: var(--r-p); border: 2px solid var(--roxo); background: transparent; color: var(--roxo); font-weight: 700; font-size: 15px; padding: 0 20px; min-height: 44px; cursor: pointer; }
+.btn:hover { background: var(--nevoa); }
+.btn:focus-visible { outline: 3px solid var(--lilas); outline-offset: 2px; }
+.btn:disabled { opacity: .45; cursor: default; background: transparent; }
+.estado-filtro { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
+.estado-filtro b { color: var(--ink); }
+
+/* Números de destaque */
+.tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-bottom: 16px; }
+.tile { background: var(--surf); border: 1px solid var(--line); border-radius: var(--r-m); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.tile .rot { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.tile .valor { margin-top: auto; font-size: clamp(30px, 2.6vw, 40px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.tile .valor svg { width: 26px; height: 26px; color: var(--alerta); flex: none; }
+.tile.hero { background: #5A1E96; border-color: #5A1E96; color: #fff; }
+.tile.hero .rot { color: #E6D9FA; }
+
+
+.grade { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); margin-bottom: 16px; }
+@media (min-width: 1100px) { .grade { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: stretch; } }
+.grade > .card { display: flex; flex-direction: column; }
+.grade > .card .barras { flex: 1 1 auto; }
+.grade > .card .legenda, .grade > .card .tabela-wrap { margin-top: auto; padding-top: 12px; }
+
+/* Gráfico de barras horizontais (escala fixa de 0 a 100%) */
+.barras { display: grid; grid-template-columns: minmax(0, clamp(9rem, 26%, 20rem)) minmax(0, 1fr); grid-template-rows: repeat(var(--linhas), minmax(36px, 1fr)) auto; column-gap: 14px; margin-top: 14px; }
+.barras.com-limite { padding-top: 22px; }
+.barras .nome { grid-column: 1; min-height: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 14px; line-height: 1.25; padding-block: 4px; }
+.plot { grid-column: 2; grid-row: 1 / span var(--linhas); position: relative; pointer-events: none; }
+.plot .area, .linha .trilho, .eixo .area { position: absolute; left: 0; right: 4rem; top: 0; bottom: 0; }
+.plot .grade-v { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.plot .limite { position: absolute; top: -6px; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
+.plot .limite span { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--surf); padding: 0 6px; }
+.linha { grid-column: 2; min-height: 36px; position: relative; outline: none; border-radius: var(--r-s); }
+.linha:hover, .linha:focus-visible { background: color-mix(in srgb, var(--roxo) 7%, transparent); }
+.linha:focus-visible { box-shadow: 0 0 0 2px var(--roxo); }
+.linha .trilho { top: 50%; bottom: auto; height: clamp(16px, 34%, 28px); transform: translateY(-50%); }
+.linha .barra { position: absolute; left: 0; top: 0; height: 100%; background: var(--roxo); border-radius: 0 4px 4px 0; }
+.linha .barra.fraca { background: var(--lilas); }
+.linha .valor { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; padding-left: 8px; white-space: nowrap; }
+.eixo { grid-column: 2; position: relative; height: 24px; }
+.eixo span { position: absolute; top: 4px; transform: translateX(-50%); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .barras { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
+  .plot .area, .linha .trilho, .eixo .area { right: 3.4rem; }
+  .eixo .t25, .eixo .t75 { display: none; }
+}
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.legenda i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+
+/* Selos de situação: sempre ícone + texto */
+.selo { display: inline-flex; align-items: center; gap: 4px; border-radius: var(--r-p); padding: 1px 9px 1px 7px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.selo svg { width: 13px; height: 13px; flex: none; }
+.selo.alerta { background: var(--alerta); color: #fff; }
+.selo.poucos { color: var(--muted); border: 1.5px solid var(--line); }
+.selo.ok { color: var(--ok); padding-left: 0; }
+.selo.neutro { color: var(--muted); padding-left: 0; font-weight: 500; }
+
+/* Tabelas */
+.tabela-wrap { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.tab-desf th { color: var(--roxo); font-weight: 800; }
+.ordenar { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; border-radius: var(--r-s); padding: 2px 4px; margin: -2px -4px; }
+.ordenar:hover { color: var(--roxo); }
+.ordenar:focus-visible { outline: 2px solid var(--roxo); }
+.ordenar .seta { font-size: 11px; opacity: .45; }
+th[aria-sort] .ordenar { color: var(--roxo); font-weight: 800; }
+th[aria-sort] .ordenar .seta { opacity: 1; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:hover { background: var(--nevoa); }
+.vazio { text-align: center; padding: 40px 16px; color: var(--muted); }
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  th, td { padding: 7px 5px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .stack td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 3px 4px; text-align: right; }
+  .stack td::before { content: attr(data-l); color: var(--muted); font-weight: 500; text-align: left; }
+  .stack td:first-child { font-weight: 700; text-align: left; }
+  .stack td:first-child::before { content: none; }
+}
+
+/* Dica (passar o mouse ou focar) */
+#dica { position: fixed; z-index: 10; display: none; max-width: min(24rem, calc(100vw - 16px)); background: var(--surf); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-m); box-shadow: 0 6px 20px rgba(30, 21, 48, .18); padding: 12px 14px; font-size: 14px; line-height: 1.45; pointer-events: none; }
+#dica b.t { display: block; margin-bottom: 4px; font-size: 15px; }
+#dica .l { display: flex; justify-content: space-between; gap: 16px; }
+#dica .l span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+#dica p { margin: 0 0 6px; }
+#dica p:last-child { margin-bottom: 0; }
+
+footer { color: var(--muted); font-size: 13px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+footer a { color: var(--roxo); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"><circle cx="32" cy="24" r="17"/><path d="M32 41v19M22 51h20"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"><path d="M32 24V14M32 24l7 4"/></g><circle cx="32" cy="24" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2a2 2 0 0 1 3.4 0l7.6 13.2a2 2 0 0 1-1.7 3H4.4a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4"/></g><circle cx="12" cy="16.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="band topo">
+  <div class="marca"><svg aria-hidden="true"><use href="#logo"/></svg>Monitor MPU</div>
+  <div class="titulo">
+    <h1>Prazo de decisão das medidas protetivas de urgência</h1>
+    <button class="info" type="button" data-info="lei" aria-label="O prazo da lei e a pergunta do painel">i</button>
+  </div>
+  <p class="meta" id="meta"></p>
+</header>
+
+<main class="band">
+  <div id="aviso"></div>
+  <section class="card filtros" id="filtros" aria-label="Filtros">
+    <label class="campo" id="campo-tribunal" for="f-tribunal"><span class="rot">Tribunal</span>
+      <select id="f-tribunal"><option value="">Todos</option></select></label>
+    <label class="campo" id="campo-de" for="f-de"><span class="rot">Pedidos de
+      <button class="info" type="button" data-info="periodo" aria-label="Qual data o período usa">i</button></span>
+      <input type="date" id="f-de"></label>
+    <label class="campo" id="campo-ate" for="f-ate"><span class="rot">até</span>
+      <input type="date" id="f-ate"></label>
+    <label class="campo busca" for="f-busca"><span class="rot">Buscar vara</span>
+      <input type="search" id="f-busca" placeholder="Ex.: violência doméstica" autocomplete="off"></label>
+    <button class="btn" type="button" id="f-limpar" disabled>Limpar filtros</button>
+    <p class="estado-filtro" id="estado-filtro" aria-live="polite"></p>
+  </section>
+  <div id="conteudo"><p class="card vazio">Carregando dados…</p></div>
+</main>
+
+<footer class="band">
+  Fonte: <a href="https://datajud-wiki.cnj.jus.br/api-publica/acesso">API pública do DataJud (CNJ)</a>, apenas metadados processuais públicos, sem dados pessoais e sem número de processo.
+  O painel depende do que os tribunais registram: um registro ausente ou com data errada muda a medida, e uma demora pode ter motivo legítimo que os dados não mostram.
+  Monitor MPU · projeto acadêmico do PPGCA/UTFPR. Não é um painel oficial do CNJ nem dos tribunais.
+</footer>
+<div id="dica" role="tooltip"></div>
+
+<script>
+"use strict";
+{
+const NOMES_DESFECHO = { concedida: "Concedida", concedida_em_parte: "Concedida em parte", nao_concedida: "Não concedida" };
+const DESFECHOS = Object.keys(NOMES_DESFECHO);
+
+// ---------- formatação (padrão brasileiro) ----------
+const fmtNum = (v, casas = 1) => v == null ? "–" : v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+const fmtPct = (v) => (v == null ? "–" : fmtNum(v) + "%");
+const fmtH = (v) => (v == null ? "–" : fmtNum(v) + " h");
+const fmtInt = (v) => (v == null ? "–" : v.toLocaleString("pt-BR"));
+const fmtData = (iso) => iso ? new Date(iso + "T00:00").toLocaleDateString("pt-BR") : "";
+const arred = (v, casas) => Math.round(v * 10 ** casas) / 10 ** casas;
+const semAcento = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+// ---------- criação de elementos (sempre com textContent: nada do JSON vira HTML) ----------
+function el(tag, attrs = {}, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else e.setAttribute(k, v);
+  }
+  for (const f of filhos) if (f != null) e.append(f);
+  return e;
+}
+function icone(id) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "#" + id);
+  svg.append(use);
+  return svg;
+}
+const seloAlerta = (texto = "alerta") => el("span", { class: "selo alerta" }, icone("i-alerta"), texto);
+const botaoInfo = (chave, rotulo) => el("button", { class: "info", type: "button", "data-info": chave, "aria-label": rotulo }, "i");
+
+// ---------- dica: ao passar o mouse, focar ou tocar ----------
+const dica = document.getElementById("dica");
+function mostrarDica(alvo, filhos, evento) {
+  dica.replaceChildren(...filhos);
+  dica.style.display = "block";
+  const r = alvo.getBoundingClientRect();
+  const x = evento && evento.clientX ? evento.clientX : r.left + r.width / 2;
+  const largura = dica.offsetWidth;
+  dica.style.left = Math.max(8, Math.min(window.innerWidth - largura - 8, x - largura / 2)) + "px";
+  const acima = r.top - dica.offsetHeight - 10;
+  dica.style.top = (acima > 8 ? acima : r.bottom + 10) + "px";
+}
+const esconderDica = () => { dica.style.display = "none"; };
+const dicaLinhas = (titulo, linhas) => [el("b", { class: "t" }, titulo),
+  ...linhas.map(([k, v]) => el("div", { class: "l" }, el("span", {}, k), el("span", {}, v)))];
+
+let DADOS = null;
+let ATUAL = null; // resultado do último cálculo (para os textos das dicas)
+// Ordem da tabela por vara: coluna e sentido (1 = crescente, -1 = decrescente).
+let ORDEM = { col: "pct_fora", dir: -1 };
+
+// Textos dos ícones de informação. Funções: usam os parâmetros do dados.json.
+const INFO = {
+  lei: () => ["O prazo da lei", [
+    `A Lei Maria da Penha (Lei 11.340/2006, art. 18) dá ao juiz ${DADOS.prazo_legal_h} horas para decidir o pedido de medida protetiva.`,
+    "Quantos pedidos foram decididos depois desse prazo, em cada vara?"]],
+  medida: () => ["Como o tempo é medido", [
+    "Início: o primeiro registro de “conclusão para decisão” (movimento 51), quando o pedido chega ao juiz.",
+    "Fim: a primeira decisão sobre a medida: concedida, concedida em parte ou não concedida (códigos antigos e novos da Tabela Processual Unificada do CNJ).",
+    `No prazo: até ${DADOS.prazo_legal_h} horas, inclusive. Após ${DADOS.prazo_legal_h} h: mais que isso.`]],
+  conta: () => ["Quem entra na conta", [
+    "Só processos em que dá para medir o tempo.",
+    "Ficam fora: processos em que o juiz declarou a vara incompetente antes de decidir (declínio, movimento 941) e processos cujos registros não permitem medir (sem conclusão para decisão antes da decisão, ou ainda sem decisão)."]],
+  mediana: () => ["Tempo mediano", [
+    "Metade dos processos foi decidida em menos tempo que este, e metade em mais. Não é afetado por poucos casos muito demorados, como a média seria."]],
+  alerta: () => ["Quando uma vara recebe alerta", [
+    DADOS.modo_alerta === "relativo"
+      ? `Quando tem pelo menos ${DADOS.min_processos_vara} processos medidos e o percentual decidido após ${DADOS.prazo_legal_h} h passa da referência: o percentil ${DADOS.percentil_referencia} entre as varas com processos suficientes.`
+      : `Quando tem pelo menos ${DADOS.min_processos_vara} processos medidos e mais de ${fmtPct(DADOS.limite_pct_fora)} deles foram decididos após ${DADOS.prazo_legal_h} h.`,
+    `Varas com menos de ${DADOS.min_processos_vara} processos medidos aparecem em lilás e não recebem alerta: são poucos casos para tirar conclusão.`,
+    ATUAL && !ATUAL.oficial
+      ? "Com filtro ativo, o alerta é recalculado com a mesma regra só para o tribunal e o período filtrados."
+      : "Sem filtro, o alerta é o do agente Alerta do sistema, para todo o período."]],
+  desfecho: () => ["Por desfecho da decisão", [
+    "Todas as varas somadas. Mostra se pedidos concedidos, concedidos em parte ou negados demoram de forma diferente."]],
+  periodo: () => ["Qual data o período usa", [
+    `A data da conclusão para decisão: o dia em que o pedido chegou ao juiz e as ${DADOS ? DADOS.prazo_legal_h : 48} horas começaram a contar.`]],
+};
+document.addEventListener("mouseover", (ev) => {
+  const b = ev.target.closest && ev.target.closest(".info");
+  if (b && INFO[b.dataset.info] && DADOS) abrirInfo(b);
+});
+document.addEventListener("mouseout", (ev) => { if (ev.target.closest && ev.target.closest(".info")) esconderDica(); });
+document.addEventListener("focusin", (ev) => { const b = ev.target.closest(".info"); if (b && DADOS) abrirInfo(b); });
+document.addEventListener("focusout", (ev) => { if (ev.target.closest(".info")) esconderDica(); });
+document.addEventListener("click", (ev) => { const b = ev.target.closest(".info"); if (b && DADOS) { ev.preventDefault(); abrirInfo(b); } });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") esconderDica(); });
+function abrirInfo(botao) {
+  const [titulo, paragrafos] = INFO[botao.dataset.info]();
+  mostrarDica(botao, [el("b", { class: "t" }, titulo), ...paragrafos.map((p) => el("p", {}, p))]);
+}
+
+// ---------- cálculo (as mesmas regras de nucleo/indicadores.py e do agente Alerta) ----------
+function percentilInc(valores, p) { // igual ao PERCENTIL.INC do Excel
+  if (!valores.length) return null;
+  const v = [...valores].sort((a, b) => a - b);
+  if (v.length === 1 || p <= 0) return v[0];
+  if (p >= 100) return v[v.length - 1];
+  const h = (v.length - 1) * p / 100, i = Math.floor(h);
+  return v[i] + (h - i) * ((v[i + 1] ?? v[i]) - v[i]);
+}
+function mediana(nums) {
+  if (!nums.length) return null;
+  const v = [...nums].sort((a, b) => a - b), m = v.length >> 1;
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+function resumo(lista) {
+  if (!lista.length) return { n_validos: 0, n_fora: 0, pct_fora: null, mediana_h: null };
+  const nf = lista.filter((p) => p.status === "fora").length;
+  return { n_validos: lista.length, n_fora: nf, pct_fora: arred(100 * nf / lista.length, 1), mediana_h: arred(mediana(lista.map((p) => p.horas)), 2) };
+}
+function regraAlerta(v, ref) {
+  const limite = DADOS.modo_alerta === "absoluto" ? DADOS.limite_pct_fora : ref;
+  return v.n_validos >= DADOS.min_processos_vara && v.pct_fora != null && limite != null && v.pct_fora > limite;
+}
+
+function filtroAtual() {
+  return {
+    tribunal: document.getElementById("f-tribunal").value,
+    de: document.getElementById("f-de").value,
+    ate: document.getElementById("f-ate").value,
+    busca: document.getElementById("f-busca").value.trim(),
+  };
+}
+
+function calcular(f) {
+  const processos = DADOS.processos || [];
+  let [de, ate] = [f.de, f.ate];
+  if (de && ate && de > ate) [de, ate] = [ate, de];
+  const oficial = !f.tribunal && !de && !ate;
+  const lista = processos.filter((p) =>
+    (!f.tribunal || p.tribunal === f.tribunal) && (!de || (p.data && p.data >= de)) && (!ate || (p.data && p.data <= ate)));
+  const tribunaisDaVara = {};
+  for (const p of lista) (tribunaisDaVara[p.vara] ||= new Set()).add(p.tribunal);
+
+  if (oficial) {
+    // Sem filtro: exatamente o que os agentes publicaram (Comparador e Alerta).
+    const alertadas = new Set((DADOS.alertas || []).map((a) => a.vara));
+    const varas = (DADOS.varas || []).map((v) => ({ ...v, n_fora: v.pct_fora == null ? 0 : Math.round(v.pct_fora * v.n_validos / 100) }));
+    return { oficial, de, ate, lista, varas, alertadas, desfechos: DADOS.desfechos || [], tribunaisDaVara };
+  }
+  const grupos = {};
+  for (const p of lista) (grupos[p.vara] ||= []).push(p);
+  const varas = Object.entries(grupos).map(([vara, l]) => ({ vara, ...resumo(l) }))
+    .sort((a, b) => a.vara.localeCompare(b.vara, "pt-BR"));
+  const pcts = varas.filter((v) => v.n_validos >= DADOS.min_processos_vara).map((v) => v.pct_fora);
+  const ref = pcts.length ? arred(percentilInc(pcts, DADOS.percentil_referencia), 1) : null;
+  varas.forEach((v) => { v.referencia_pct = ref; });
+  const alertadas = new Set(varas.filter((v) => regraAlerta(v, ref)).map((v) => v.vara));
+  const desfechos = DESFECHOS.map((d) => ({ desfecho: d, ...resumo(lista.filter((p) => p.desfecho === d)) }));
+  return { oficial, de, ate, lista, varas, alertadas, desfechos, tribunaisDaVara };
+}
+
+// ---------- gráfico de barras horizontais ----------
+function graficoBarras(itens, { limite, rotuloLimite } = {}) {
+  const box = el("div", { class: "barras" + (limite != null ? " com-limite" : ""), style: `--linhas:${itens.length}` });
+  const plot = el("div", { class: "plot" });
+  const area = el("div", { class: "area" });
+  for (const t of [0, 25, 50, 75, 100]) area.append(el("div", { class: "grade-v", style: `left:${t}%` }));
+  if (limite != null) area.append(el("div", { class: "limite", style: `left:${limite}%` }, el("span", {}, rotuloLimite)));
+  plot.append(area);
+  box.append(plot);
+  itens.forEach((it, i) => {
+    const nome = el("div", { class: "nome", style: `grid-row:${i + 1}` }, el("span", {}, it.nome));
+    if (it.selo) nome.append(it.selo);
+    const linha = el("div", { class: "linha", style: `grid-row:${i + 1}`, tabindex: "0", "aria-label": it.descricao });
+    const trilho = el("div", { class: "trilho" });
+    trilho.append(el("div", { class: "barra" + (it.fraca ? " fraca" : ""), style: `width:${it.valor}%` }));
+    trilho.append(el("span", { class: "valor", style: `left:${it.valor}%` }, fmtPct(it.valor)));
+    linha.append(trilho);
+    const abrir = (ev) => mostrarDica(linha, dicaLinhas(it.nome, it.dica), ev);
+    linha.addEventListener("mouseenter", abrir);
+    linha.addEventListener("mousemove", abrir);
+    linha.addEventListener("focus", () => abrir());
+    linha.addEventListener("mouseleave", esconderDica);
+    linha.addEventListener("blur", esconderDica);
+    box.append(nome, linha);
+  });
+  const eixo = el("div", { class: "eixo", style: `grid-row:${itens.length + 1}` });
+  const eixoArea = el("div", { class: "area" });
+  for (const t of [0, 25, 50, 75, 100]) eixoArea.append(el("span", { class: `t${t}`, style: `left:${t}%` }, t + "%"));
+  eixo.append(eixoArea);
+  box.append(eixo);
+  return box;
+}
+
+function situacao(v, r) {
+  if (!v.n_validos || v.pct_fora == null) return el("span", { class: "selo neutro" }, "Sem medição");
+  if (r.alertadas.has(v.vara)) return seloAlerta("Alerta");
+  if (v.n_validos < DADOS.min_processos_vara) return el("span", { class: "selo neutro" }, "Poucos processos");
+  return el("span", { class: "selo ok" }, icone("i-ok"), "Sem alerta");
+}
+const cabecalho = (titulo, chave, rotulo, nota) => el("div", {},
+  el("div", { class: "card-topo" }, el("h2", {}, titulo), chave ? botaoInfo(chave, rotulo) : null),
+  nota ? el("p", { class: "nota" }, nota) : null);
+
+// ---------- montagem ----------
+function montar() {
+  const f = filtroAtual();
+  const r = calcular(f);
+  ATUAL = r;
+  const alvo = document.getElementById("conteudo");
+  const temProcessos = (DADOS.processos || []).length > 0;
+  const filtrando = !r.oficial || f.busca;
+  document.getElementById("f-limpar").disabled = !filtrando;
+
+  // Linha de estado do filtro
+  const partes = [];
+  if (f.tribunal) partes.push(f.tribunal);
+  if (r.de || r.ate) partes.push(`pedidos ${r.de ? "de " + fmtData(r.de) : ""}${r.ate ? " até " + fmtData(r.ate) : ""}`.replace("pedidos  até", "pedidos até"));
+  const estado = document.getElementById("estado-filtro");
+  estado.replaceChildren();
+  if (!r.oficial) estado.append("Filtro ativo: ", el("b", {}, partes.join(" · ")), ". Números e alertas recalculados para este recorte.");
+  else estado.append(temProcessos ? "Sem filtro: todos os tribunais e todo o período. Alertas dados pelo agente Alerta." : "");
+  if (f.busca) estado.append(` A busca por “${f.busca}” mostra só as varas com esse nome; os números de destaque valem para todas.`);
+
+  const medidas = r.varas.filter((v) => v.n_validos > 0 && v.pct_fora != null);
+  const nValidos = medidas.reduce((s, v) => s + v.n_validos, 0);
+  const nFora = medidas.reduce((s, v) => s + v.n_fora, 0);
+  const pctGeral = nValidos ? arred(100 * nFora / nValidos, 1) : null;
+  const medGeral = temProcessos && r.lista.length ? mediana(r.lista.map((p) => p.horas)) : null;
+  alvo.replaceChildren();
+
+  if (!nValidos) {
+    alvo.append(el("p", { class: "card vazio" }, r.oficial ? "Nenhum processo com prazo medido." : "Nenhum processo com prazo medido neste filtro."));
+    return;
+  }
+
+  // Números de destaque
+  const tile = (rotulo, valor, chave, rotInfo, extra = "") => el("div", { class: "tile " + extra },
+    el("div", { class: "rot" }, el("span", {}, rotulo), chave ? botaoInfo(chave, rotInfo) : null),
+    el("div", { class: "valor" }, valor));
+  const tAlerta = tile("Varas em alerta", fmtInt(r.alertadas.size), "alerta", "Quando uma vara recebe alerta");
+  if (r.alertadas.size) tAlerta.querySelector(".valor").prepend(icone("i-alerta"));
+  const tiles = el("div", { class: "tiles" },
+    tile(`Decididos após ${DADOS.prazo_legal_h} h`, fmtPct(pctGeral), "medida", "Como o tempo é medido", "hero"),
+    tile("Processos com prazo medido", fmtInt(nValidos), "conta", "Quem entra na conta"));
+  if (medGeral != null) tiles.append(tile("Tempo mediano até a decisão", fmtH(medGeral), "mediana", "O que é o tempo mediano"));
+  tiles.append(tile("Varas analisadas", fmtInt(r.varas.length)), tAlerta);
+  alvo.append(tiles);
+
+  // Gráfico por vara (com busca)
+  const termo = semAcento(f.busca);
+  const casa = (v) => !termo || semAcento(v.vara).includes(termo);
+  const relativo = DADOS.modo_alerta === "relativo";
+  const ref = medidas.find((v) => v.referencia_pct != null);
+  const limite = relativo ? (ref ? ref.referencia_pct : null) : DADOS.limite_pct_fora;
+  const rotuloLimite = limite == null ? "" : (relativo ? `referência ${fmtPct(limite)}` : `limite ${fmtPct(limite)}`);
+  const ordenadas = medidas.filter(casa).sort((a, b) => b.pct_fora - a.pct_fora || a.vara.localeCompare(b.vara, "pt-BR"));
+  const itensVara = ordenadas.map((v) => {
+    const alerta = r.alertadas.has(v.vara);
+    const fraca = v.n_validos < DADOS.min_processos_vara;
+    return {
+      nome: v.vara, valor: v.pct_fora, fraca,
+      selo: alerta ? seloAlerta() : fraca ? el("span", { class: "selo poucos" }, "poucos processos") : null,
+      descricao: `${v.vara}: ${fmtPct(v.pct_fora)} decididos após ${DADOS.prazo_legal_h} horas, ${v.n_validos} processos medidos, mediana ${fmtH(v.mediana_h)}` + (alerta ? ", em alerta" : fraca ? ", poucos processos para alerta" : ""),
+      dica: [[`Decididos após ${DADOS.prazo_legal_h} h`, fmtPct(v.pct_fora)], ["Processos medidos", fmtInt(v.n_validos)], ["Tempo mediano", fmtH(v.mediana_h)],
+        ["Situação", alerta ? "Alerta" : fraca ? "Poucos processos" : "Sem alerta"]],
+    };
+  });
+  const cardVara = el("section", { class: "card" }, cabecalho(`Percentual decidido após ${DADOS.prazo_legal_h} horas, por vara`, "alerta", "Quando uma vara recebe alerta",
+    relativo ? `A linha marca a referência: o percentil ${DADOS.percentil_referencia} entre as varas com pelo menos ${DADOS.min_processos_vara} processos medidos.`
+             : `A linha marca o limite de alerta (${fmtPct(limite)}). Passe o mouse numa barra para ver os detalhes.`));
+  cardVara.append(itensVara.length ? graficoBarras(itensVara, { limite, rotuloLimite })
+    : el("p", { class: "vazio" }, `Nenhuma vara com “${f.busca}” no nome.`));
+  cardVara.append(el("div", { class: "legenda" },
+    el("span", {}, el("i", { style: "background:var(--roxo)" }), `% decidido após ${DADOS.prazo_legal_h} h`),
+    el("span", {}, el("i", { style: "background:var(--lilas)" }), `menos de ${DADOS.min_processos_vara} processos medidos (sem alerta)`)));
+
+  // Por desfecho
+  const desfechos = r.desfechos.filter((d) => d.n_validos > 0 && d.pct_fora != null);
+  const cardDesf = el("section", { class: "card" }, cabecalho("Por desfecho da decisão", "desfecho", "Sobre o desfecho", "Todas as varas somadas."));
+  if (desfechos.length) {
+    cardDesf.append(graficoBarras(desfechos.map((d) => {
+      const nome = NOMES_DESFECHO[d.desfecho] || d.desfecho;
+      return { nome, valor: d.pct_fora,
+        descricao: `${nome}: ${fmtPct(d.pct_fora)} decididos após ${DADOS.prazo_legal_h} horas, ${d.n_validos} processos, mediana ${fmtH(d.mediana_h)}`,
+        dica: [[`Decididos após ${DADOS.prazo_legal_h} h`, fmtPct(d.pct_fora)], ["Processos medidos", fmtInt(d.n_validos)], ["Tempo mediano", fmtH(d.mediana_h)]] };
+    })));
+  }
+  cardDesf.append(el("div", { class: "tabela-wrap" }, el("table", { class: "stack tab-desf" },
+    el("thead", {}, el("tr", {}, el("th", {}, "Desfecho"), el("th", { class: "num" }, "Medidos"), el("th", { class: "num" }, `% após ${DADOS.prazo_legal_h} h`), el("th", { class: "num" }, "Mediana"))),
+    el("tbody", {}, ...r.desfechos.map((d) => el("tr", {}, el("td", {}, NOMES_DESFECHO[d.desfecho] || d.desfecho),
+      el("td", { class: "num", "data-l": "Processos medidos" }, fmtInt(d.n_validos)),
+      el("td", { class: "num", "data-l": `% após ${DADOS.prazo_legal_h} h` }, fmtPct(d.pct_fora)),
+      el("td", { class: "num", "data-l": "Tempo mediano" }, fmtH(d.mediana_h))))))));
+  alvo.append(el("div", { class: "grade" }, cardVara, cardDesf));
+
+  // Tabela completa por vara
+  const colTrib = temProcessos;
+  const tribDe = (v) => [...(r.tribunaisDaVara[v.vara] || [])].sort().join(", ");
+  const nivel = (v) => !v.n_validos || v.pct_fora == null ? 0 : r.alertadas.has(v.vara) ? 3 : v.n_validos < DADOS.min_processos_vara ? 1 : 2;
+  const COLUNAS = [
+    { col: "vara", rot: "Vara", valor: (v) => v.vara },
+    colTrib ? { col: "tribunal", rot: "Tribunal", valor: tribDe } : null,
+    { col: "n_validos", rot: "Processos medidos", num: true, valor: (v) => v.n_validos },
+    { col: "pct_fora", rot: `% após ${DADOS.prazo_legal_h} h`, num: true, valor: (v) => v.pct_fora },
+    { col: "mediana_h", rot: "Tempo mediano", num: true, valor: (v) => v.mediana_h },
+    { col: "situacao", rot: "Situação", valor: nivel },
+  ].filter(Boolean);
+  const atual = COLUNAS.find((c) => c.col === ORDEM.col) || COLUNAS[3];
+  // Valores vazios (vara sem medição) sempre no fim; empate: nome da vara.
+  const todas = r.varas.filter(casa).sort((a, b) => {
+    const x = atual.valor(a), y = atual.valor(b);
+    if ((x == null || x === "") !== (y == null || y === "")) return x == null || x === "" ? 1 : -1;
+    const c = typeof x === "string" ? x.localeCompare(y, "pt-BR") : (x ?? 0) - (y ?? 0);
+    return c * ORDEM.dir || a.vara.localeCompare(b.vara, "pt-BR");
+  });
+  const cabecalhoOrdenavel = (c) => {
+    const ativa = c.col === atual.col;
+    const botao = el("button", { class: "ordenar", type: "button", "data-col": c.col,
+      "aria-label": `Ordenar por ${c.rot}` + (ativa ? (ORDEM.dir > 0 ? ", em ordem crescente" : ", em ordem decrescente") : "") },
+      c.rot, el("span", { class: "seta", "aria-hidden": "true" }, ativa ? (ORDEM.dir > 0 ? "▲" : "▼") : "↕"));
+    botao.addEventListener("click", () => {
+      // 1º clique: números do maior para o menor, textos de A a Z; clique de novo inverte.
+      ORDEM = ativa ? { col: c.col, dir: -ORDEM.dir } : { col: c.col, dir: c.num || c.col === "situacao" ? -1 : 1 };
+      montar();
+      const novo = document.querySelector(`.ordenar[data-col="${c.col}"]`);
+      if (novo) novo.focus();
+    });
+    const attrs = c.num ? { class: "num" } : {};
+    if (ativa) attrs["aria-sort"] = ORDEM.dir > 0 ? "ascending" : "descending";
+    return el("th", attrs, botao);
+  };
+  const tabela = el("table", { class: "stack" },
+    el("thead", {}, el("tr", {}, ...COLUNAS.map(cabecalhoOrdenavel))),
+    el("tbody", {}, ...todas.map((v) => el("tr", {}, el("td", {}, v.vara),
+      colTrib ? el("td", { "data-l": "Tribunal" }, tribDe(v) || "–") : null,
+      el("td", { class: "num", "data-l": "Processos medidos" }, fmtInt(v.n_validos)),
+      el("td", { class: "num", "data-l": `% após ${DADOS.prazo_legal_h} h` }, fmtPct(v.pct_fora)),
+      el("td", { class: "num", "data-l": "Tempo mediano" }, fmtH(v.mediana_h)),
+      el("td", { "data-l": "Situação" }, situacao(v, r))))));
+  alvo.append(el("section", { class: "card" },
+    cabecalho("Tabela por vara", "conta", "Quem entra na conta", r.oficial ? "Todas as varas, inclusive as sem nenhum processo medido." : "Varas com processos medidos no filtro."),
+    todas.length ? el("div", { class: "tabela-wrap" }, tabela) : el("p", { class: "vazio" }, `Nenhuma vara com “${f.busca}” no nome.`)));
+}
+
+// ---------- preparação dos filtros e do cabeçalho ----------
+function preparar(dados) {
+  DADOS = dados;
+  const quando = new Date(dados.gerado_em);
+  const tribunais = [...new Set((dados.processos || []).map((p) => p.tribunal).filter(Boolean))].sort();
+  document.getElementById("meta").textContent =
+    `Processos ajuizados desde ${fmtData(dados.data_inicio)}` +
+    (tribunais.length ? ` · ${tribunais.join(", ")}` : "") +
+    ` · atualizado em ${isNaN(quando) ? dados.gerado_em : quando.toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}`;
+  if (dados.simulacao) {
+    document.getElementById("aviso").replaceChildren(el("div", { class: "aviso", role: "note" }, icone("i-alerta"),
+      "Dados fictícios de simulação: varas e números inventados para testar o sistema, não representam nenhum tribunal."));
+  }
+
+  const sel = document.getElementById("f-tribunal");
+  for (const t of tribunais) sel.append(el("option", { value: t }, dados.simulacao ? `${t} (fictício)` : t));
+  const datas = (dados.processos || []).map((p) => p.data).filter(Boolean).sort();
+  const temProcessos = datas.length > 0;
+  // Arquivo antigo, sem a lista de processos: só a busca por vara funciona.
+  for (const id of ["campo-tribunal", "campo-de", "campo-ate"]) document.getElementById(id).hidden = !temProcessos;
+  for (const id of ["f-de", "f-ate"]) {
+    const inp = document.getElementById(id);
+    if (temProcessos) { inp.min = datas[0]; inp.max = datas[datas.length - 1]; }
+  }
+  for (const id of ["f-tribunal", "f-de", "f-ate", "f-busca"]) document.getElementById(id).addEventListener("input", montar);
+  document.getElementById("f-limpar").addEventListener("click", () => {
+    for (const id of ["f-tribunal", "f-de", "f-ate", "f-busca"]) document.getElementById(id).value = "";
+    montar();
+  });
+  montar();
+}
+
+// ---------- carregamento ----------
+function arquivoDeDados() {
+  // ?dados=caminho/relativo.json permite ver outro arquivo (ex.: a simulação). Só caminhos relativos.
+  const p = new URLSearchParams(location.search).get("dados");
+  return p && /^[\w.\/-]+\.json$/.test(p) && !p.includes("//") ? p : "dados.json";
+}
+// Versão autossuficiente (exemplos/painel_estatico.py): os dados já vêm embutidos na página.
+const carregar = window.DADOS_EMBUTIDOS
+  ? Promise.resolve(window.DADOS_EMBUTIDOS)
+  : fetch(arquivoDeDados(), { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+carregar.then(preparar).catch((erro) => {
+  console.error(erro);
+  document.getElementById("filtros").hidden = true;
+  const ajuda = location.protocol === "file:" ? " Abra o painel por um servidor (python -m http.server), não direto do arquivo." : "";
+  document.getElementById("conteudo").replaceChildren(el("p", { class: "card vazio" }, "Ainda não há dados publicados." + ajuda));
+});
+}
+</script>
+</body>
+</html>
