@@ -21,7 +21,7 @@ TEMPO_LIMITE_API_S = 260      # quanto tempo esperar a resposta de cada chamada
 # --- Recorte da coleta ------------------------------------------------------
 CLASSES_MPU = [1268, 15309]   # MPU Lei Maria da Penha: Criminal e Cível
 DATA_INICIO = "2025-01-01"    # processos ajuizados a partir desta data
-MAX_PROCESSOS_POR_LOTE = 2000 # teto por rodada (None = sem teto)
+MAX_PROCESSOS_POR_LOTE = 500  # teto por rodada (None = sem teto); era 2000, reduzido em 04/12/2026 porque a API instável não aguenta rodadas longas
 
 # --- Modo contínuo ----------------------------------------------------------
 MODO_CONTINUO = False         # True: o Coletor volta a consultar de tempos em tempos
@@ -55,3 +55,7 @@ MIN_PROCESSOS_VARA = 10       # vara com menos processos válidos não gera aler
 # --- Saídas -----------------------------------------------------------------
 PASTA_SAIDA = "saida"
 ARQUIVO_PAINEL = "docs/painel/dados.json"  # lido pelo dashboard público
+# Coleta em andamento: as páginas já baixadas ficam aqui. Se a API cair no meio, a próxima
+# execução continua de onde parou. O arquivo é apagado quando a coleta termina.
+ARQUIVO_PROGRESSO = "saida/coleta_em_andamento_{tribunal}.json"
+VALIDADE_PROGRESSO_H = 24     # progresso mais antigo que isso é descartado (recomeça do zero)

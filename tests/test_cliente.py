@@ -104,6 +104,31 @@ def test_buscar_monta_url_do_tribunal(monkeypatch):
     assert urls == ["https://api-publica.datajud.cnj.jus.br/api_publica_tjrs/_search"]
 
 
+def test_buscar_tenta_de_novo_depois_de_504(monkeypatch):
+    respostas = []
+
+    class Resposta:
+        def __init__(self, status):
+            self.status_code = status
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"hits": {"hits": ["ok"]}}
+
+    sequencia = [Resposta(504), Resposta(429), Resposta(200)]
+
+    def post_falso(url, **kwargs):
+        respostas.append(1)
+        return sequencia.pop(0)
+
+    monkeypatch.setattr(cliente.requests, "post", post_falso)
+    monkeypatch.setattr(cliente.time, "sleep", lambda s: None)
+    assert cliente.buscar("tjpr", {}) == {"hits": ["ok"]}
+    assert len(respostas) == 3
+
+
 def test_filtros_da_consulta(monkeypatch):
     pedidos = api_falsa(monkeypatch, [[]])
     list(cliente.paginar("tjpr"))
@@ -140,6 +165,76 @@ def test_descartados_nao_contam_para_o_teto(monkeypatch):
     ])
     resultado = list(cliente.paginar("tjpr"))
     assert [p["numeroProcesso"] for p in resultado] == ["0000003", "0000004"]
+
+
+def test_retoma_de_onde_parou_depois_de_falha(monkeypatch):
+    """1ª execução: a API cai na 2ª página. 2ª execução: entrega o que já tinha e
+    pede só a página seguinte (search_after com o sort salvo), sem repetir a 1ª."""
+    def buscar_que_cai(tribunal, corpo):
+        if "search_after" in corpo:
+            raise RuntimeError("A API continuou recusando (429).")
+        return {"hits": [processo_falso(1), processo_falso(2)]}
+
+    monkeypatch.setattr(cliente, "buscar", buscar_que_cai)
+    recebidos = []
+    try:
+        for p in cliente.paginar("tjpr"):
+            recebidos.append(p["numeroProcesso"])
+    except RuntimeError:
+        pass
+    assert recebidos == ["0000001", "0000002"]
+    assert cliente.arquivo_progresso("tjpr").exists()
+
+    pedidos = api_falsa(monkeypatch, [[processo_falso(3)], []])
+    resultado = [p["numeroProcesso"] for p in cliente.paginar("tjpr")]
+    assert resultado == ["0000001", "0000002", "0000003"]
+    assert pedidos[0]["search_after"] == [1002]   # continuou depois do processo 2
+    assert not cliente.arquivo_progresso("tjpr").exists()  # terminou: apagou o progresso
+
+
+def test_retomada_respeita_o_teto(monkeypatch):
+    monkeypatch.setattr(config, "MAX_PROCESSOS_POR_LOTE", 2)
+    arquivo = cliente.arquivo_progresso("tjpr")
+    cliente.gravar_progresso(arquivo, cliente.chave_progresso("tjpr", None), "2099-01-01T00:00:00",
+                             [1001], [{"numeroProcesso": "0000001"}])
+    monkeypatch.setattr(cliente.dt, "datetime", _datetime_fixo("2099-01-01T01:00:00"))
+    pedidos = api_falsa(monkeypatch, [[processo_falso(2), processo_falso(3)]])
+    resultado = [p["numeroProcesso"] for p in cliente.paginar("tjpr")]
+    assert resultado == ["0000001", "0000002"]
+    assert len(pedidos) == 1 and pedidos[0]["search_after"] == [1001]
+    assert not arquivo.exists()
+
+
+def test_progresso_de_outra_consulta_e_ignorado(monkeypatch):
+    arquivo = cliente.arquivo_progresso("tjpr")
+    chave_antiga = {**cliente.chave_progresso("tjpr", None), "data_inicio": "2020-01-01"}
+    cliente.gravar_progresso(arquivo, chave_antiga, "2099-01-01T00:00:00", [1001],
+                             [{"numeroProcesso": "VELHO"}])
+    pedidos = api_falsa(monkeypatch, [[processo_falso(1)], []])
+    resultado = [p["numeroProcesso"] for p in cliente.paginar("tjpr")]
+    assert resultado == ["0000001"]
+    assert "search_after" not in pedidos[0]   # recomeçou do zero
+
+
+def test_progresso_antigo_e_ignorado(monkeypatch):
+    arquivo = cliente.arquivo_progresso("tjpr")
+    cliente.gravar_progresso(arquivo, cliente.chave_progresso("tjpr", None), "2020-01-01T00:00:00",
+                             [1001], [{"numeroProcesso": "VELHO"}])
+    pedidos = api_falsa(monkeypatch, [[processo_falso(1)], []])
+    resultado = [p["numeroProcesso"] for p in cliente.paginar("tjpr")]
+    assert resultado == ["0000001"]
+    assert "search_after" not in pedidos[0]
+
+
+def _datetime_fixo(agora_iso):
+    """Um datetime cujo now() devolve sempre 'agora_iso' (para testar a validade do progresso)."""
+    import datetime as dt
+
+    class Fixo(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromisoformat(agora_iso)
+    return Fixo
 
 
 def test_modo_continuo_filtra_por_atualizacao(monkeypatch):

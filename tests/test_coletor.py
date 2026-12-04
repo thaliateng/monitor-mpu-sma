@@ -122,6 +122,7 @@ def test_sistema_inteiro_pelo_caminho_da_api(tmp_path):
         "config.PAUSA_ENTRE_CHAMADAS_S = 0\n"
         "config.TAMANHO_PAGINA = 10\n"
         "config.DATAJUD_API_KEY = 'chave-de-teste'\n"
+        f"config.ARQUIVO_PROGRESSO = {str(tmp_path / 'progresso_{tribunal}.json')!r}\n"
         f"main.Gestor = functools.partial(Gestor, arquivo_painel={str(tmp_path / 'dados.json')!r},"
         f" arquivo_alertas={str(tmp_path / 'alertas.csv')!r})\n"
         "ok = main.rodar(tribunais=['tjpr'])\n"
