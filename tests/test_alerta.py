@@ -55,4 +55,4 @@ def test_sistema_inteiro_com_lote_ficticio():
     ).stdout
     assert "Ending MASPY Program" in saida            # o sistema terminou sozinho
     assert "Alertas: 1" in saida
-    assert "Vara Fictícia B: 50.0% fora do prazo" in saida
+    assert "Vara Fictícia B (TJPR): 50.0% fora do prazo" in saida

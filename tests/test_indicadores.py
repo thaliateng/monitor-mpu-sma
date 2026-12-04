@@ -6,7 +6,7 @@ from nucleo.indicadores import indicadores_por_desfecho, indicadores_por_vara, p
 def res(vara, horas, status, codigo=15486):
     """Um resultado_prazo fictício:
     (numero_processo, vara, horas, codigo, status, tribunal, data_conclusao)."""
-    return ("FICTICIO", vara, horas, codigo, status, "TJPR", "2025-03-10")
+    return ("FICTICIO", vara, horas, codigo, status, None, "2025-03-10")  # sem tribunal: nome simples
 
 
 def test_percentual_fora_e_mediana(monkeypatch):
@@ -103,8 +103,26 @@ def test_medicoes_para_painel_sem_numero_e_so_validos():
         ("0000004", "Vara A", None, None, "sem_dados", "TJPR", None),
     ]
     assert medicoes_para_painel(resultados) == [
-        {"tribunal": "TJPR", "vara": "Vara A", "data": "2025-03-10", "horas": 10.0,
+        {"tribunal": "TJPR", "vara": "Vara A (TJPR)", "data": "2025-03-10", "horas": 10.0,
          "status": "no_prazo", "desfecho": "concedida"},
-        {"tribunal": "TJSC", "vara": "Vara B", "data": "2025-04-02", "horas": 60.0,
+        {"tribunal": "TJSC", "vara": "Vara B (TJSC)", "data": "2025-04-02", "horas": 60.0,
          "status": "fora", "desfecho": "nao_concedida"},
     ]
+
+
+def test_varas_com_mesmo_nome_em_tribunais_diferentes_ficam_separadas():
+    resultados = [
+        ("1", "1ª Vara Criminal", 10.0, 15486, "no_prazo", "TJPR", "2025-03-10"),
+        ("2", "1ª Vara Criminal", 60.0, 15486, "fora", "TJSC", "2025-03-10"),
+        ("3", "1ª Vara Criminal", 70.0, 15486, "fora", "TJSC", "2025-03-11"),
+    ]
+    assert [(i[0], i[1], i[2]) for i in indicadores_por_vara(resultados)] == [
+        ("1ª Vara Criminal (TJPR)", 1, 0.0),
+        ("1ª Vara Criminal (TJSC)", 2, 100.0),
+    ]
+
+
+def test_vara_sem_nome_leva_o_tribunal():
+    from nucleo.indicadores import nome_da_vara
+    assert nome_da_vara(("1", None, 10.0, 15486, "no_prazo", "TJPR", None)) == "(vara não informada, TJPR)"
+    assert nome_da_vara(("1", None, 10.0, 15486, "no_prazo", None, None)) == "(vara não informada)"

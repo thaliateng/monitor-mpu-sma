@@ -2,7 +2,11 @@
 
 Entrada: lista de resultado_prazo, cada um
 (numero_processo, vara, horas, codigo, status, tribunal, data_conclusao),
-como sai de nucleo.prazo.avaliar_processo(). Os cálculos usam só os 5 primeiros campos.
+como sai de nucleo.prazo.avaliar_processo(). Os cálculos usam os 5 primeiros campos e,
+para identificar a vara, também o tribunal (6º campo).
+
+Uma vara é identificada pelo par (tribunal, nome): o nome mostrado é "Nome da vara (TJPR)".
+Assim, duas varas com o mesmo nome em tribunais diferentes NÃO são somadas como uma só.
 
 Saída: um indicador por vara, (vara, n_validos, pct_fora, mediana_h, referencia_pct):
 - n_validos: processos com prazo medido (status "no_prazo" ou "fora");
@@ -38,12 +42,20 @@ def percentil(valores, p):
     return statistics.quantiles(valores, n=100, method="inclusive")[int(p) - 1]
 
 
+def nome_da_vara(resultado):
+    """Nome que identifica a vara: o nome do órgão julgador com a sigla do tribunal,
+    por exemplo "1ª Vara de Violência Doméstica (TJPR)". Sem tribunal, só o nome."""
+    tribunal = resultado[5] if len(resultado) > 5 else None
+    if not resultado[1]:
+        return f"(vara não informada, {tribunal})" if tribunal else SEM_VARA
+    return f"{resultado[1]} ({tribunal})" if tribunal else resultado[1]
+
+
 def agrupar_por_vara(resultados):
-    """Junta os resultados por vara: {vara: [resultado, resultado, ...]}."""
+    """Junta os resultados por vara (tribunal + nome): {nome_da_vara: [resultado, ...]}."""
     grupos = {}
     for resultado in resultados:
-        vara = resultado[1] or SEM_VARA
-        grupos.setdefault(vara, []).append(resultado)
+        grupos.setdefault(nome_da_vara(resultado), []).append(resultado)
     return grupos
 
 
@@ -115,7 +127,7 @@ def medicoes_para_painel(resultados):
     lista = [
         {
             "tribunal": r[5],
-            "vara": r[1] or SEM_VARA,
+            "vara": nome_da_vara(r),
             "data": r[6],
             "horas": r[2],
             "status": r[4],

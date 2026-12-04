@@ -364,14 +364,12 @@ function calcular(f) {
   const oficial = !f.tribunal && !de && !ate;
   const lista = processos.filter((p) =>
     (!f.tribunal || p.tribunal === f.tribunal) && (!de || (p.data && p.data >= de)) && (!ate || (p.data && p.data <= ate)));
-  const tribunaisDaVara = {};
-  for (const p of lista) (tribunaisDaVara[p.vara] ||= new Set()).add(p.tribunal);
 
   if (oficial) {
     // Sem filtro: exatamente o que os agentes publicaram (Comparador e Alerta).
     const alertadas = new Set((DADOS.alertas || []).map((a) => a.vara));
     const varas = (DADOS.varas || []).map((v) => ({ ...v, n_fora: v.pct_fora == null ? 0 : Math.round(v.pct_fora * v.n_validos / 100) }));
-    return { oficial, de, ate, lista, varas, alertadas, desfechos: DADOS.desfechos || [], tribunaisDaVara };
+    return { oficial, de, ate, lista, varas, alertadas, desfechos: DADOS.desfechos || [] };
   }
   const grupos = {};
   for (const p of lista) (grupos[p.vara] ||= []).push(p);
@@ -382,7 +380,7 @@ function calcular(f) {
   varas.forEach((v) => { v.referencia_pct = ref; });
   const alertadas = new Set(varas.filter((v) => regraAlerta(v, ref)).map((v) => v.vara));
   const desfechos = DESFECHOS.map((d) => ({ desfecho: d, ...resumo(lista.filter((p) => p.desfecho === d)) }));
-  return { oficial, de, ate, lista, varas, alertadas, desfechos, tribunaisDaVara };
+  return { oficial, de, ate, lista, varas, alertadas, desfechos };
 }
 
 // ---------- gráfico de barras horizontais ----------
@@ -521,18 +519,16 @@ function montar() {
   alvo.append(el("div", { class: "grade" }, cardVara, cardDesf));
 
   // Tabela completa por vara
-  const colTrib = temProcessos;
-  const tribDe = (v) => [...(r.tribunaisDaVara[v.vara] || [])].sort().join(", ");
+  // O nome da vara já traz a sigla do tribunal, por exemplo "1ª Vara Criminal (TJPR)".
   const nivel = (v) => !v.n_validos || v.pct_fora == null ? 0 : r.alertadas.has(v.vara) ? 3 : v.n_validos < DADOS.min_processos_vara ? 1 : 2;
   const COLUNAS = [
     { col: "vara", rot: "Vara", valor: (v) => v.vara },
-    colTrib ? { col: "tribunal", rot: "Tribunal", valor: tribDe } : null,
     { col: "n_validos", rot: "Processos medidos", num: true, valor: (v) => v.n_validos },
     { col: "pct_fora", rot: `% após ${DADOS.prazo_legal_h} h`, num: true, valor: (v) => v.pct_fora },
     { col: "mediana_h", rot: "Tempo mediano", num: true, valor: (v) => v.mediana_h },
     { col: "situacao", rot: "Situação", valor: nivel },
   ].filter(Boolean);
-  const atual = COLUNAS.find((c) => c.col === ORDEM.col) || COLUNAS[3];
+  const atual = COLUNAS.find((c) => c.col === ORDEM.col) || COLUNAS.find((c) => c.col === "pct_fora");
   // Valores vazios (vara sem medição) sempre no fim; empate: nome da vara.
   const todas = r.varas.filter(casa).sort((a, b) => {
     const x = atual.valor(a), y = atual.valor(b);
@@ -559,7 +555,6 @@ function montar() {
   const tabela = el("table", { class: "stack" },
     el("thead", {}, el("tr", {}, ...COLUNAS.map(cabecalhoOrdenavel))),
     el("tbody", {}, ...todas.map((v) => el("tr", {}, el("td", {}, v.vara),
-      colTrib ? el("td", { "data-l": "Tribunal" }, tribDe(v) || "–") : null,
       el("td", { class: "num", "data-l": "Processos medidos" }, fmtInt(v.n_validos)),
       el("td", { class: "num", "data-l": `% após ${DADOS.prazo_legal_h} h` }, fmtPct(v.pct_fora)),
       el("td", { class: "num", "data-l": "Tempo mediano" }, fmtH(v.mediana_h)),

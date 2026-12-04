@@ -85,7 +85,10 @@ def test_sistema_com_dois_coletores(tmp_path):
     dados = json.loads((tmp_path / "dados.json").read_text(encoding="utf-8"))
     assert dados["simulacao"] is True
     assert dados["resumo"]["n_processos_validos"] == 2 * 27  # 29 por tribunal, menos 2 fora da conta
-    assert dados["resumo"]["n_varas_com_alerta"] == 1        # só a Vara Fictícia B
+    # as varas fictícias têm o mesmo nome nos 2 tribunais, mas ficam SEPARADAS: 3 + 3 varas,
+    # e a Vara Fictícia B tem alerta em cada tribunal
+    assert dados["resumo"]["n_varas"] == 6
+    assert [a["vara"] for a in dados["alertas"]] == ["Vara Fictícia B (TJPR)", "Vara Fictícia B (TJSC)"]
     # lista para os filtros do painel: um item por processo medido, dos 2 tribunais, sem número
     processos = dados["processos"]
     assert len(processos) == 54
@@ -130,7 +133,7 @@ def test_sistema_inteiro_pelo_caminho_da_api(tmp_path):
     dados = json.loads((tmp_path / "dados.json").read_text(encoding="utf-8"))
     assert dados["simulacao"] is False
     assert dados["resumo"] == {"n_varas": 3, "n_varas_com_alerta": 1, "n_processos_validos": 27}
-    assert [a["vara"] for a in dados["alertas"]] == ["Vara Fictícia B"]
+    assert [a["vara"] for a in dados["alertas"]] == ["Vara Fictícia B (TJPR)"]
 
 
 def test_falha_na_api_nao_publica_nada(tmp_path):
