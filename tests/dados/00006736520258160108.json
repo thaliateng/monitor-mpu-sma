@@ -1,0 +1,173 @@
+{
+  "numeroProcesso": "00006736520258160108",
+  "tribunal": "TJPR",
+  "dataAjuizamento": "20250227140931",
+  "dataHoraUltimaAtualizacao": "2025-03-07T21:52:53.263000Z",
+  "classe": {
+    "codigo": 1268,
+    "nome": "Medidas Protetivas de urgência (Lei Maria da Penha) Criminal"
+  },
+  "orgaoJulgador": {
+    "codigo": 9068,
+    "nome": "MANDAGUAÇU - JUÍZO ÚNICO",
+    "codigoMunicipioIBGE": 4114104
+  },
+  "movimentos": [
+    {
+      "codigo": 85,
+      "dataHora": "2025-02-27T14:09:31.000Z",
+      "nome": "Petição",
+      "complementosTabelados": [
+        {
+          "codigo": 19,
+          "descricao": "tipo_de_peticao",
+          "valor": 58,
+          "nome": "Petição inicial"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 26,
+      "dataHora": "2025-02-27T14:09:32.000Z",
+      "nome": "Distribuição",
+      "complementosTabelados": [
+        {
+          "codigo": 2,
+          "descricao": "tipo_de_distribuicao_redistribuicao",
+          "valor": 1,
+          "nome": "competência exclusiva"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 123,
+      "dataHora": "2025-02-27T14:09:32.000Z",
+      "nome": "Remessa",
+      "complementosTabelados": [
+        {
+          "codigo": 18,
+          "descricao": "motivo_da_remessa",
+          "valor": 37,
+          "nome": "em diligência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-02-27T14:09:32.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-02-27T15:24:12.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 116,
+          "nome": "Informações"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-02-28T20:03:28.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 14736,
+      "dataHora": "2025-02-27T14:09:31.000Z",
+      "nome": "Inclusão no Juízo 100% Digital",
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-02-27T14:09:32.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 493,
+      "dataHora": "2025-02-27T14:18:19.000Z",
+      "nome": "Entrega em carga/vista",
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-02-27T15:24:12.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-02-28T20:02:49.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-02-28T20:03:28.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "9068",
+        "nome": "MANDAGUAÇU - JUÍZO ÚNICO"
+      }
+    }
+  ]
+}

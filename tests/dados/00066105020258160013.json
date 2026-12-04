@@ -1,0 +1,347 @@
+{
+  "numeroProcesso": "00066105020258160013",
+  "tribunal": "TJPR",
+  "dataAjuizamento": "20250425211354",
+  "dataHoraUltimaAtualizacao": "2025-05-10T02:40:32.629000Z",
+  "classe": {
+    "codigo": 1268,
+    "nome": "Medidas Protetivas de urgência (Lei Maria da Penha) Criminal"
+  },
+  "orgaoJulgador": {
+    "codigo": 16490,
+    "nome": "CURITIBA - 13ª VARA CRIMINAL",
+    "codigoMunicipioIBGE": 4106902
+  },
+  "movimentos": [
+    {
+      "codigo": 85,
+      "dataHora": "2025-04-25T21:13:54.000Z",
+      "nome": "Petição",
+      "complementosTabelados": [
+        {
+          "codigo": 19,
+          "descricao": "tipo_de_peticao",
+          "valor": 58,
+          "nome": "Petição inicial"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 123,
+      "dataHora": "2025-04-25T21:13:55.000Z",
+      "nome": "Remessa",
+      "complementosTabelados": [
+        {
+          "codigo": 18,
+          "descricao": "motivo_da_remessa",
+          "valor": 37,
+          "nome": "em diligência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-04-25T21:13:55.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-04-28T09:52:36.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 116,
+          "nome": "Informações"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-04-28T13:24:07.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 6,
+          "nome": "para decisão"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-04-28T15:23:14.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-04-28T16:13:34.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 6,
+          "nome": "para decisão"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 85,
+      "dataHora": "2025-04-28T19:11:58.000Z",
+      "nome": "Petição",
+      "complementosTabelados": [
+        {
+          "codigo": 19,
+          "descricao": "tipo_de_peticao",
+          "valor": 57,
+          "nome": "Petição (outras)"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 85,
+      "dataHora": "2025-04-29T00:21:53.000Z",
+      "nome": "Petição",
+      "complementosTabelados": [
+        {
+          "codigo": 19,
+          "descricao": "tipo_de_peticao",
+          "valor": 57,
+          "nome": "Petição (outras)"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-04-30T15:02:16.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-04-30T16:38:49.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 6,
+          "nome": "para decisão"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 123,
+      "dataHora": "2025-04-30T18:57:35.000Z",
+      "nome": "Remessa",
+      "complementosTabelados": [
+        {
+          "codigo": 18,
+          "descricao": "motivo_da_remessa",
+          "valor": 37,
+          "nome": "em diligência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 14736,
+      "dataHora": "2025-04-25T21:13:54.000Z",
+      "nome": "Inclusão no Juízo 100% Digital",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11383,
+      "dataHora": "2025-04-25T21:13:55.000Z",
+      "nome": "Ato ordinatório",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-04-25T21:13:55.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 14737,
+      "dataHora": "2025-04-25T21:13:55.000Z",
+      "nome": "Exclusão do Juízo 100% Digital",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-04-28T09:52:36.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11010,
+      "dataHora": "2025-04-28T14:48:04.000Z",
+      "nome": "Mero expediente",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 493,
+      "dataHora": "2025-04-28T15:10:27.000Z",
+      "nome": "Entrega em carga/vista",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-04-28T15:21:43.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-04-28T15:23:14.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 941,
+      "dataHora": "2025-04-28T19:38:03.000Z",
+      "nome": "Incompetência",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 493,
+      "dataHora": "2025-04-29T12:27:22.000Z",
+      "nome": "Entrega em carga/vista",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-04-30T14:59:13.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-04-30T15:02:16.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12164,
+      "dataHora": "2025-04-30T18:56:27.000Z",
+      "nome": "Outras Decisões",
+      "orgaoJulgador": {
+        "codigo": "8756",
+        "nome": "CURITIBA - 5ª VARA CRIMINAL"
+      }
+    }
+  ]
+}

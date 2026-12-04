@@ -1,0 +1,580 @@
+{
+  "numeroProcesso": "00384610720258160014",
+  "tribunal": "TJPR",
+  "dataAjuizamento": "20250604175524",
+  "dataHoraUltimaAtualizacao": "2025-07-17T01:34:23.430000Z",
+  "classe": {
+    "codigo": 1268,
+    "nome": "Medidas Protetivas de urgência (Lei Maria da Penha) Criminal"
+  },
+  "orgaoJulgador": {
+    "codigo": 11037,
+    "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL",
+    "codigoMunicipioIBGE": 4113700
+  },
+  "movimentos": [
+    {
+      "codigo": 85,
+      "dataHora": "2025-06-04T17:55:24.000Z",
+      "nome": "Petição",
+      "complementosTabelados": [
+        {
+          "codigo": 19,
+          "descricao": "tipo_de_peticao",
+          "valor": 58,
+          "nome": "Petição inicial"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 26,
+      "dataHora": "2025-06-04T17:55:25.000Z",
+      "nome": "Distribuição",
+      "complementosTabelados": [
+        {
+          "codigo": 2,
+          "descricao": "tipo_de_distribuicao_redistribuicao",
+          "valor": 2,
+          "nome": "sorteio"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 123,
+      "dataHora": "2025-06-04T17:55:25.000Z",
+      "nome": "Remessa",
+      "complementosTabelados": [
+        {
+          "codigo": 18,
+          "descricao": "motivo_da_remessa",
+          "valor": 37,
+          "nome": "em diligência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-06-04T18:02:30.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 6,
+          "nome": "para decisão"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-06-05T07:54:59.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 116,
+          "nome": "Informações"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-06-16T14:52:07.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-06-16T16:17:04.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 5,
+          "nome": "para despacho"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 123,
+      "dataHora": "2025-06-17T14:18:13.000Z",
+      "nome": "Remessa",
+      "complementosTabelados": [
+        {
+          "codigo": 18,
+          "descricao": "motivo_da_remessa",
+          "valor": 37,
+          "nome": "em diligência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 36,
+      "dataHora": "2025-06-17T14:28:03.000Z",
+      "nome": "Redistribuição",
+      "complementosTabelados": [
+        {
+          "codigo": 2,
+          "descricao": "tipo_de_distribuicao_redistribuicao",
+          "valor": 2,
+          "nome": "sorteio"
+        },
+        {
+          "codigo": 17,
+          "descricao": "motivo_da_redistribuicao",
+          "valor": 83,
+          "nome": "incompetência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-06-17T14:31:57.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 6,
+          "nome": "para decisão"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-06-17T18:58:31.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-06-18T11:51:36.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 6,
+          "nome": "para decisão"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 60,
+      "dataHora": "2025-06-18T15:04:28.000Z",
+      "nome": "Expedição de documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 78,
+          "nome": "Mandado"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 60,
+      "dataHora": "2025-06-18T15:04:29.000Z",
+      "nome": "Expedição de documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 78,
+          "nome": "Mandado"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 60,
+      "dataHora": "2025-06-18T15:34:41.000Z",
+      "nome": "Expedição de documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 79,
+          "nome": "Ofício"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 60,
+      "dataHora": "2025-06-18T18:41:52.000Z",
+      "nome": "Expedição de documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 78,
+          "nome": "Mandado"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-06-25T17:10:21.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-06-27T17:03:58.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 51,
+      "dataHora": "2025-06-30T11:58:58.000Z",
+      "nome": "Conclusão",
+      "complementosTabelados": [
+        {
+          "codigo": 3,
+          "descricao": "tipo_de_conclusao",
+          "valor": 5,
+          "nome": "para despacho"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-06-04T17:55:25.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11383,
+      "dataHora": "2025-06-04T17:55:25.000Z",
+      "nome": "Ato ordinatório",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11010,
+      "dataHora": "2025-06-04T19:45:18.000Z",
+      "nome": "Mero expediente",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-06-05T07:54:59.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 493,
+      "dataHora": "2025-06-05T13:08:41.000Z",
+      "nome": "Entrega em carga/vista",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-06-16T00:26:49.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-06-16T14:52:07.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 941,
+      "dataHora": "2025-06-16T18:41:58.000Z",
+      "nome": "Incompetência",
+      "orgaoJulgador": {
+        "codigo": "8803",
+        "nome": "LONDRINA - 3ª VARA CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-06-17T14:28:04.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11010,
+      "dataHora": "2025-06-17T15:02:45.000Z",
+      "nome": "Mero expediente",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 493,
+      "dataHora": "2025-06-17T16:42:46.000Z",
+      "nome": "Entrega em carga/vista",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-06-17T16:56:50.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-06-17T18:58:31.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12444,
+      "dataHora": "2025-06-18T14:26:56.000Z",
+      "nome": "deferimento",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11383,
+      "dataHora": "2025-06-18T15:05:01.000Z",
+      "nome": "Ato ordinatório",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11383,
+      "dataHora": "2025-06-18T15:05:13.000Z",
+      "nome": "Ato ordinatório",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-06-18T15:43:27.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 106,
+      "dataHora": "2025-06-19T11:26:22.000Z",
+      "nome": "Mandado",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-06-23T14:49:29.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 106,
+      "dataHora": "2025-06-24T16:46:42.000Z",
+      "nome": "Mandado",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-06-24T16:54:23.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11383,
+      "dataHora": "2025-06-25T00:45:25.000Z",
+      "nome": "Ato ordinatório",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 493,
+      "dataHora": "2025-06-25T17:23:15.000Z",
+      "nome": "Entrega em carga/vista",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-06-25T17:25:54.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-06-27T17:03:58.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    },
+    {
+      "codigo": 11010,
+      "dataHora": "2025-06-30T18:26:18.000Z",
+      "nome": "Mero expediente",
+      "orgaoJulgador": {
+        "codigo": "11037",
+        "nome": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL"
+      }
+    }
+  ]
+}

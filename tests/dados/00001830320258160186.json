@@ -1,0 +1,103 @@
+{
+  "numeroProcesso": "00001830320258160186",
+  "tribunal": "TJPR",
+  "dataAjuizamento": "20250129171851",
+  "dataHoraUltimaAtualizacao": "2025-02-07T01:27:19.903000Z",
+  "classe": {
+    "codigo": 1268,
+    "nome": "Medidas Protetivas de urgência (Lei Maria da Penha) Criminal"
+  },
+  "orgaoJulgador": {
+    "codigo": 16306,
+    "nome": "AMPÉRE - JUÍZO ÚNICO",
+    "codigoMunicipioIBGE": 4101002
+  },
+  "movimentos": [
+    {
+      "codigo": 85,
+      "dataHora": "2025-01-29T17:18:51.000Z",
+      "nome": "Petição",
+      "complementosTabelados": [
+        {
+          "codigo": 19,
+          "descricao": "tipo_de_peticao",
+          "valor": 58,
+          "nome": "Petição inicial"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "16306",
+        "nome": "AMPÉRE - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 26,
+      "dataHora": "2025-01-29T17:18:52.000Z",
+      "nome": "Distribuição",
+      "complementosTabelados": [
+        {
+          "codigo": 2,
+          "descricao": "tipo_de_distribuicao_redistribuicao",
+          "valor": 1,
+          "nome": "competência exclusiva"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "16306",
+        "nome": "AMPÉRE - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 123,
+      "dataHora": "2025-01-29T17:18:52.000Z",
+      "nome": "Remessa",
+      "complementosTabelados": [
+        {
+          "codigo": 18,
+          "descricao": "motivo_da_remessa",
+          "valor": 37,
+          "nome": "em diligência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "16306",
+        "nome": "AMPÉRE - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-01-30T12:26:55.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 116,
+          "nome": "Informações"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "16306",
+        "nome": "AMPÉRE - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-01-29T17:18:52.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "16306",
+        "nome": "AMPÉRE - JUÍZO ÚNICO"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-01-30T12:26:55.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "16306",
+        "nome": "AMPÉRE - JUÍZO ÚNICO"
+      }
+    }
+  ]
+}

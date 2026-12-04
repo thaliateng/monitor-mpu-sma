@@ -1,0 +1,165 @@
+{
+  "numeroProcesso": "00019917120258160209",
+  "tribunal": "TJPR",
+  "dataAjuizamento": "20250527154428",
+  "dataHoraUltimaAtualizacao": "2025-07-17T01:22:30.059000Z",
+  "classe": {
+    "codigo": 1268,
+    "nome": "Medidas Protetivas de urgência (Lei Maria da Penha) Criminal"
+  },
+  "orgaoJulgador": {
+    "codigo": 11069,
+    "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA",
+    "codigoMunicipioIBGE": 4108403
+  },
+  "movimentos": [
+    {
+      "codigo": 85,
+      "dataHora": "2025-05-27T15:44:28.000Z",
+      "nome": "Petição",
+      "complementosTabelados": [
+        {
+          "codigo": 19,
+          "descricao": "tipo_de_peticao",
+          "valor": 58,
+          "nome": "Petição inicial"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 26,
+      "dataHora": "2025-05-27T15:44:29.000Z",
+      "nome": "Distribuição",
+      "complementosTabelados": [
+        {
+          "codigo": 2,
+          "descricao": "tipo_de_distribuicao_redistribuicao",
+          "valor": 1,
+          "nome": "competência exclusiva"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 123,
+      "dataHora": "2025-05-27T15:44:29.000Z",
+      "nome": "Remessa",
+      "complementosTabelados": [
+        {
+          "codigo": 18,
+          "descricao": "motivo_da_remessa",
+          "valor": 37,
+          "nome": "em diligência"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-05-28T14:06:18.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 116,
+          "nome": "Informações"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 581,
+      "dataHora": "2025-06-17T18:00:28.000Z",
+      "nome": "Documento",
+      "complementosTabelados": [
+        {
+          "codigo": 4,
+          "descricao": "tipo_de_documento",
+          "valor": 80,
+          "nome": "Outros documentos"
+        }
+      ],
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 14736,
+      "dataHora": "2025-05-27T15:44:29.000Z",
+      "nome": "Inclusão no Juízo 100% Digital",
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-05-27T15:44:29.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 11383,
+      "dataHora": "2025-05-27T15:44:30.000Z",
+      "nome": "Ato ordinatório",
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-05-28T14:06:18.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 493,
+      "dataHora": "2025-06-16T17:14:47.000Z",
+      "nome": "Entrega em carga/vista",
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 12283,
+      "dataHora": "2025-06-17T12:00:52.000Z",
+      "nome": "Confirmada",
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    },
+    {
+      "codigo": 132,
+      "dataHora": "2025-06-17T18:00:28.000Z",
+      "nome": "Recebimento",
+      "orgaoJulgador": {
+        "codigo": "11069",
+        "nome": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA"
+      }
+    }
+  ]
+}

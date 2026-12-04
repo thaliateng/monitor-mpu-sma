@@ -25,8 +25,10 @@ from datajud.cliente import buscar, paginar  # noqa: E402
 from datajud.datas import complementos, ler_data  # noqa: E402
 
 TRIBUNAL = "tjpr"
-TRIBUNAIS_CANDIDATOS = ["tjsc", "tjrs"]  # só contagem, para escolher o 2º tribunal
+TRIBUNAIS_CANDIDATOS = []  # decidido em 2026-12-03: o projeto fica só no TJPR
 LIMITE_AMOSTRA = 300
+TAMANHO_PAGINA_AMOSTRA = 20  # páginas menores: a API sobrecarregada dá 504 com 100
+MINIMO_PARA_SEGUIR = 30      # se a API cair no meio, segue com o que já veio (se for o bastante)
 QTD_CASOS = 10
 PASTA_DADOS = RAIZ / "tests" / "dados"
 
@@ -142,7 +144,16 @@ def main():
         return
 
     print(f"\nPercorrendo até {LIMITE_AMOSTRA} processos com paginar()...")
-    processos = list(islice(paginar(TRIBUNAL), LIMITE_AMOSTRA))
+    config.TAMANHO_PAGINA = TAMANHO_PAGINA_AMOSTRA  # vale só para esta execução
+    processos = []
+    try:
+        for proc in islice(paginar(TRIBUNAL), LIMITE_AMOSTRA):
+            processos.append(proc)
+    except Exception as erro:  # noqa: BLE001 - API caiu no meio: aproveita o que já veio
+        print(f"  a API falhou depois de {len(processos)} processos: {type(erro).__name__}")
+        if len(processos) < MINIMO_PARA_SEGUIR:
+            raise SystemExit(1)
+        print("  seguindo com os processos já recebidos")
     print(f"  recebidos: {len(processos)}")
     for p in processos:
         p["_tipos"] = tipos_do_processo(p)  # marca temporária, não vai para o arquivo
