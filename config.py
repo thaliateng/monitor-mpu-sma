@@ -13,7 +13,7 @@ load_dotenv()
 DATAJUD_API_KEY = os.getenv("DATAJUD_API_KEY", "")
 DATAJUD_URL = "https://api-publica.datajud.cnj.jus.br/api_publica_{tribunal}/_search"
 TRIBUNAIS = ["tjpr"]          # para outro tribunal, basta acrescentar (um Coletor por tribunal)
-TAMANHO_PAGINA = 100          # processos por chamada
+TAMANHO_PAGINA = 20           # processos por chamada (era 100; páginas menores passam melhor pela API sobrecarregada)
 PAUSA_ENTRE_CHAMADAS_S = 3    # respeita o limite da API
 MAX_TENTATIVAS_429 = 6
 TEMPO_LIMITE_API_S = 260      # quanto tempo esperar a resposta de cada chamada
@@ -21,7 +21,9 @@ TEMPO_LIMITE_API_S = 260      # quanto tempo esperar a resposta de cada chamada
 # --- Recorte da coleta ------------------------------------------------------
 CLASSES_MPU = [1268, 15309]   # MPU Lei Maria da Penha: Criminal e Cível
 DATA_INICIO = "2025-01-01"    # processos ajuizados a partir desta data
-MAX_PROCESSOS_POR_LOTE = 500  # teto por rodada (None = sem teto); era 2000, reduzido em 04/12/2026 porque a API instável não aguenta rodadas longas
+MAX_PROCESSOS_POR_LOTE = 186  # teto por rodada (None = sem teto). Planejado: 2000. Em 04/12/2026 a API
+                              # instável só permitiu juntar 186 processos de 2025; o painel usa esses
+                              # (já salvos em saida/, sem chamar a API). Para continuar a coleta: aumentar.
 
 # --- Modo contínuo ----------------------------------------------------------
 MODO_CONTINUO = False         # True: o Coletor volta a consultar de tempos em tempos

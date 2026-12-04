@@ -101,7 +101,10 @@ def paginar(tribunal, desde=None):
     Progresso: depois de cada página, os processos já baixados e o "sort" da última
     página são gravados em ARQUIVO_PROGRESSO. Se a API cair no meio, a próxima execução
     entrega primeiro o que já estava salvo e continua da página seguinte, em vez de
-    recomeçar do zero. Quando a coleta termina (página vazia ou teto), o arquivo é apagado.
+    recomeçar do zero. Quando as páginas acabam (página vazia), o arquivo é apagado.
+    Quando para no teto, o arquivo FICA: se o teto aumentar depois (ex.: de 500 para 2000),
+    a próxima execução aproveita o que já foi baixado e só busca o que falta. Ele vale por
+    VALIDADE_PROGRESSO_H; depois disso a coleta recomeça do zero com dados novos.
 
     É um gerador (usa yield): não baixa tudo de uma vez; entrega um processo, espera
     quem chamou pedir o próximo, e só busca outra página quando a atual acabar.
@@ -120,8 +123,7 @@ def paginar(tribunal, desde=None):
         yield processo
         entregues += 1
         if teto is not None and entregues >= teto:
-            arquivo.unlink(missing_ok=True)
-            return  # chegou ao teto do lote
+            return  # chegou ao teto do lote (progresso fica: ver docstring)
 
     base = {
         "size": config.TAMANHO_PAGINA,
@@ -146,8 +148,7 @@ def paginar(tribunal, desde=None):
             yield processo
             entregues += 1
             if teto is not None and entregues >= teto:
-                arquivo.unlink(missing_ok=True)
-                return  # chegou ao teto do lote
+                return  # chegou ao teto do lote (progresso fica: ver docstring)
 
 
 # --- Progresso da coleta (para continuar de onde parou) -----------------------

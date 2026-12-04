@@ -202,7 +202,21 @@ def test_retomada_respeita_o_teto(monkeypatch):
     resultado = [p["numeroProcesso"] for p in cliente.paginar("tjpr")]
     assert resultado == ["0000001", "0000002"]
     assert len(pedidos) == 1 and pedidos[0]["search_after"] == [1001]
-    assert not arquivo.exists()
+    assert arquivo.exists()  # parou no teto: o progresso fica para um teto maior depois
+
+
+def test_teto_maior_aproveita_o_que_ja_foi_baixado(monkeypatch):
+    """Rodada com teto 2 e depois com teto 4: a 2ª não repete as páginas da 1ª."""
+    monkeypatch.setattr(config, "MAX_PROCESSOS_POR_LOTE", 2)
+    api_falsa(monkeypatch, [[processo_falso(1), processo_falso(2)]])
+    assert [p["numeroProcesso"] for p in cliente.paginar("tjpr")] == ["0000001", "0000002"]
+
+    monkeypatch.setattr(config, "MAX_PROCESSOS_POR_LOTE", 4)
+    pedidos = api_falsa(monkeypatch, [[processo_falso(3)], []])
+    resultado = [p["numeroProcesso"] for p in cliente.paginar("tjpr")]
+    assert resultado == ["0000001", "0000002", "0000003"]
+    assert pedidos[0]["search_after"] == [1002]
+    assert not cliente.arquivo_progresso("tjpr").exists()  # as páginas acabaram: apagou
 
 
 def test_progresso_de_outra_consulta_e_ignorado(monkeypatch):
