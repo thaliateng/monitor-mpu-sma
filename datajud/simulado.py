@@ -40,6 +40,7 @@ def processo_ficticio(i, vara, tipo, horas=None, tribunal="tjpr"):
     return {
         "numeroProcesso": f"FICTICIO-{tribunal.upper()}-{i:03d}",
         "tribunal": tribunal.upper(),
+        "dataAjuizamento": data(base),  # sempre em 2025: passa pelo filtro de DATA_INICIO
         "orgaoJulgador": {"nome": vara},
         "classe": {"codigo": 1268},
         "movimentos": movimentos,

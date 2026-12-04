@@ -11,6 +11,7 @@ import time
 import requests
 
 import config
+from datajud.datas import ler_data
 
 # Campos que guardamos de cada processo (todos metadados públicos, sem dados pessoais).
 CAMPOS = [
@@ -60,6 +61,18 @@ def reduzir(fonte):
     return {campo: fonte.get(campo) for campo in CAMPOS}
 
 
+def ajuizado_no_periodo(processo):
+    """True se o processo foi ajuizado a partir de DATA_INICIO.
+
+    Por que conferir aqui, se a consulta já filtra? Porque no TJPR a data vem no
+    formato compacto (20170801165524) e o filtro da API deixa passar processos antigos
+    (visto na amostra de 03/12/2026: 5 de 10 eram de 2017 a 2024). ler_data entende
+    os dois formatos. Sem data legível, não dá para confirmar o período: descarta.
+    """
+    data = ler_data(processo.get("dataAjuizamento"))
+    return data is not None and data >= ler_data(config.DATA_INICIO)
+
+
 def paginar(tribunal, desde=None):
     """Entrega os processos de MPU do tribunal, um por vez, página por página.
 
@@ -69,6 +82,9 @@ def paginar(tribunal, desde=None):
     3. para pedir a página seguinte, manda o "sort" do ÚLTIMO processo em "search_after",
        ou seja: "continue a partir daqui";
     4. para quando a página vem vazia ou quando chega ao teto MAX_PROCESSOS_POR_LOTE.
+
+    Processos ajuizados antes de DATA_INICIO são descartados (ajuizado_no_periodo)
+    e não contam para o teto.
 
     É um gerador (usa yield): não baixa tudo de uma vez; entrega um processo, espera
     quem chamou pedir o próximo, e só busca outra página quando a atual acabar.
@@ -92,7 +108,10 @@ def paginar(tribunal, desde=None):
         if not itens:
             return  # página vazia: acabou
         for item in itens:
-            yield reduzir(item["_source"])
+            processo = reduzir(item["_source"])
+            if not ajuizado_no_periodo(processo):
+                continue  # ajuizado antes de DATA_INICIO (o filtro da API falhou)
+            yield processo
             entregues += 1
             if teto is not None and entregues >= teto:
                 return  # chegou ao teto do lote

@@ -113,6 +113,35 @@ def test_filtros_da_consulta(monkeypatch):
     assert not any("dataHoraUltimaAtualizacao" in f.get("range", {}) for f in filtros)
 
 
+def processo_ajuizado_em(n, data):
+    item = processo_falso(n)
+    item["_source"]["dataAjuizamento"] = data
+    return item
+
+
+def test_descarta_ajuizados_antes_de_data_inicio(monkeypatch):
+    # No TJPR a data vem compacta e o filtro da API deixou passar processos antigos.
+    api_falsa(monkeypatch, [[
+        processo_ajuizado_em(1, "20170801165524"),            # 2017, compacto: sai
+        processo_ajuizado_em(2, "20250129171851"),            # 2025, compacto: fica
+        processo_ajuizado_em(3, "2024-12-31T23:59:59.000Z"),  # 2024, ISO: sai
+        processo_ajuizado_em(4, "2025-01-01T00:00:00.000Z"),  # exatamente DATA_INICIO: fica
+        processo_ajuizado_em(5, None),                        # sem data: sai
+    ], []])
+    resultado = list(cliente.paginar("tjpr"))
+    assert [p["numeroProcesso"] for p in resultado] == ["0000002", "0000004"]
+
+
+def test_descartados_nao_contam_para_o_teto(monkeypatch):
+    monkeypatch.setattr(config, "MAX_PROCESSOS_POR_LOTE", 2)
+    api_falsa(monkeypatch, [
+        [processo_ajuizado_em(1, "20170801165524"), processo_ajuizado_em(2, "20230724193154")],
+        [processo_falso(3), processo_falso(4), processo_falso(5)],
+    ])
+    resultado = list(cliente.paginar("tjpr"))
+    assert [p["numeroProcesso"] for p in resultado] == ["0000003", "0000004"]
+
+
 def test_modo_continuo_filtra_por_atualizacao(monkeypatch):
     pedidos = api_falsa(monkeypatch, [[]])
     list(cliente.paginar("tjpr", desde="2025-06-01T00:00:00"))
