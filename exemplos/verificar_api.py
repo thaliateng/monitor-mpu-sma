@@ -40,7 +40,7 @@ def main():
     print(f"Consultando {tribunal.upper()} (1 chamada, sem nova tentativa)...")
     inicio = time.time()
     try:
-        r = requests.post(url, json=corpo, headers=cab, timeout=60)
+        r = requests.post(url, json=corpo, headers=cab, timeout=config.TEMPO_LIMITE_API_S)
     except requests.RequestException as erro:
         print(f"  sem resposta após {time.time() - inicio:.0f} s: {type(erro).__name__}")
         print("  A API continua indisponível. Use: python main.py --simulacao")

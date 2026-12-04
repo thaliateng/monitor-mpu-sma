@@ -16,6 +16,7 @@ TRIBUNAIS = ["tjpr"]          # para outro tribunal, basta acrescentar (um Colet
 TAMANHO_PAGINA = 100          # processos por chamada
 PAUSA_ENTRE_CHAMADAS_S = 3    # respeita o limite da API
 MAX_TENTATIVAS_429 = 6
+TEMPO_LIMITE_API_S = 260      # quanto tempo esperar a resposta de cada chamada
 
 # --- Recorte da coleta ------------------------------------------------------
 CLASSES_MPU = [1268, 15309]   # MPU Lei Maria da Penha: Criminal e Cível

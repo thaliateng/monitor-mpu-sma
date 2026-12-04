@@ -29,7 +29,7 @@ def buscar(tribunal, corpo):
     url = config.DATAJUD_URL.format(tribunal=tribunal)
     cab = {"Authorization": f"APIKey {config.DATAJUD_API_KEY}", "Content-Type": "application/json"}
     for tentativa in range(config.MAX_TENTATIVAS_429):
-        r = requests.post(url, json=corpo, headers=cab, timeout=60)
+        r = requests.post(url, json=corpo, headers=cab, timeout=config.TEMPO_LIMITE_API_S)
         if r.status_code == 429:
             time.sleep(15 * (tentativa + 1))
             continue
