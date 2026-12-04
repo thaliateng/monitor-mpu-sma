@@ -1,0 +1,1515 @@
+{
+  "gerado_em": "2026-12-04T14:27:12",
+  "simulacao": false,
+  "tribunais": [
+    "tjpr"
+  ],
+  "data_inicio": "2025-01-01",
+  "prazo_legal_h": 48,
+  "modo_alerta": "absoluto",
+  "limite_pct_fora": 30.0,
+  "percentil_referencia": 75,
+  "min_processos_vara": 10,
+  "resumo": {
+    "n_varas": 88,
+    "n_varas_com_alerta": 0,
+    "n_processos_validos": 96
+  },
+  "varas": [
+    {
+      "vara": "ALMIRANTE TAMANDARÉ - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 3,
+      "pct_fora": 0.0,
+      "mediana_h": 0.38,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "ALTO PIQUIRI - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "AMPÉRE - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "ARAPONGAS - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 23.48,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "ARAUCÁRIA - VARA CRIMINAL (TJPR)",
+      "n_validos": 4,
+      "pct_fora": 25.0,
+      "mediana_h": 2.65,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "ASTORGA - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "BANDEIRANTES - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "BARRACÃO - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 0.37,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "BELA VISTA DO PARAÍSO - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 50.0,
+      "mediana_h": 71.42,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "BOCAIÚVA DO SUL - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 3,
+      "pct_fora": 0.0,
+      "mediana_h": 9.34,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CAMBARÁ - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 14.22,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CAMBÉ - VARA CRIMINAL (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 0.0,
+      "mediana_h": 2.12,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CAMPINA DA LAGOA - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 6,
+      "pct_fora": 50.0,
+      "mediana_h": 54.55,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CAMPINA GRANDE DO SUL - VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 0.71,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CAMPO MOURÃO - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 0.51,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CAPANEMA - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 2.81,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CASCAVEL - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CASCAVEL - 2º JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CASCAVEL - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CASTRO - VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CERRO AZUL - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 0.85,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CIANORTE - VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "COLOMBO - 1ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 0.35,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "COLOMBO - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 4,
+      "pct_fora": 0.0,
+      "mediana_h": 1.73,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "COLORADO - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 0.0,
+      "mediana_h": 11.8,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CURITIBA - 13ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CURITIBA - 3º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER  CASA DA MULHER BRASILEIRA (TJPR)",
+      "n_validos": 5,
+      "pct_fora": 0.0,
+      "mediana_h": 1.54,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CURITIBA - 8º JUIZADO ESPECIAL CÍVEL E CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CURITIBA - JUIZADO ESPECIAL PUC-CAJURU (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CURIÚVA - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 27.4,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "CÂNDIDO DE ABREU - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "DOIS VIZINHOS - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "FAXINAL - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "FOZ DO IGUAÇU - 1ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "FRANCISCO BELTRÃO - JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "FRANCISCO BELTRÃO - VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "GUARAPUAVA - 1ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 100.0,
+      "mediana_h": 69.43,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "GUARAPUAVA - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 1.55,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "GUARAPUAVA - 3ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 17.13,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "GUARATUBA - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 0.73,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "IBIPORÃ - VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 1.98,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "IMBITUVA - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 100.0,
+      "mediana_h": 86.55,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "IRATI - VARA CRIMINAL, INFÂNCIA E JUVENTUDE, FAMÍLIA E SUCESSÕES (TJPR)",
+      "n_validos": 3,
+      "pct_fora": 0.0,
+      "mediana_h": 2.63,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "IVAIPORÃ - VARA CRIMINAL, FAMÍLIA E SUCESSÕES E INFÂNCIA E JUVENTUDE (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "JACAREZINHO - VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "JANDAIA DO SUL - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 15.83,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LAPA - VARA CRIMINAL, INFÂNCIA E JUVENTUDE E FAMÍLIA E SUCESSÕES (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LARANJEIRAS DO SUL - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 1.27,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LONDRINA - 1º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER E VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LONDRINA - 3ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LONDRINA - 3º JUIZADO ESPECIAL CÍVEL E CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LONDRINA - 5ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LONDRINA - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER E VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 2.49,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "LONDRINA - PLANTÃO JUDICIÁRIO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "MANDAGUAÇU - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "MANGUEIRINHA - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 1.91,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "MARECHAL CÂNDIDO RONDON - VARA CRIMINAL (TJPR)",
+      "n_validos": 3,
+      "pct_fora": 66.7,
+      "mediana_h": 92.3,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "MARINGÁ - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER E VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 19.35,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "MARINGÁ - PLANTÃO JUDICIÁRIO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 3.15,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "MATINHOS - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 0.0,
+      "mediana_h": 30.28,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "NOVA AURORA - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 50.0,
+      "mediana_h": 92.38,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "NOVA LONDRINA - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PAIÇANDU - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 30.06,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PARANACITY - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PARANAGUÁ - 1ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 3.28,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PARANAGUÁ - PLANTÃO JUDICIÁRIO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 15.24,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PATO BRANCO - VARA CRIMINAL (TJPR)",
+      "n_validos": 4,
+      "pct_fora": 0.0,
+      "mediana_h": 1.2,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PINHAIS - PLANTÃO JUDICIÁRIO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 11.34,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PIRAQUARA - VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PITANGA - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 16.36,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PONTA GROSSA - 2º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 1.02,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PONTA GROSSA - 2º JUIZADO ESPECIAL CÍVEL, CRIMINAL E DA FAZENDA PÚBLICA (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PONTA GROSSA - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "n_validos": 3,
+      "pct_fora": 0.0,
+      "mediana_h": 22.99,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PORECATU - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PRIMEIRO DE MAIO - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "PÉROLA - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 0.0,
+      "mediana_h": 3.56,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "QUATRO BARRAS - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 50.0,
+      "mediana_h": 39.87,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "REBOUÇAS - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "RIBEIRÃO CLARO - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 20.69,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "ROLÂNDIA - VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "SÃO JOSÉ DOS PINHAIS - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "SÃO JOSÉ DOS PINHAIS - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 0.0,
+      "mediana_h": 23.84,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "n_validos": 10,
+      "pct_fora": 10.0,
+      "mediana_h": 1.78,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "TOLEDO - 1ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "TOLEDO - 2ª VARA CRIMINAL (TJPR)",
+      "n_validos": 2,
+      "pct_fora": 0.0,
+      "mediana_h": 1.03,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "UBIRATÃ - JUÍZO ÚNICO (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 33.63,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "UMUARAMA - 1ª VARA CRIMINAL (TJPR)",
+      "n_validos": 0,
+      "pct_fora": null,
+      "mediana_h": null,
+      "referencia_pct": 10.0,
+      "alerta": false
+    },
+    {
+      "vara": "UNIÃO DA VITÓRIA - 1ª VARA CRIMINAL (TJPR)",
+      "n_validos": 1,
+      "pct_fora": 0.0,
+      "mediana_h": 17.34,
+      "referencia_pct": 10.0,
+      "alerta": false
+    }
+  ],
+  "alertas": [],
+  "desfechos": [
+    {
+      "desfecho": "concedida",
+      "n_validos": 85,
+      "pct_fora": 11.8,
+      "mediana_h": 2.81
+    },
+    {
+      "desfecho": "concedida_em_parte",
+      "n_validos": 4,
+      "pct_fora": 25.0,
+      "mediana_h": 10.31
+    },
+    {
+      "desfecho": "nao_concedida",
+      "n_validos": 7,
+      "pct_fora": 14.3,
+      "mediana_h": 2.24
+    }
+  ],
+  "processos": [
+    {
+      "tribunal": "TJPR",
+      "vara": "ALMIRANTE TAMANDARÉ - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-11-26",
+      "horas": 0.38,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "ALMIRANTE TAMANDARÉ - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-12-16",
+      "horas": 2.43,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "ALMIRANTE TAMANDARÉ - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2026-01-27",
+      "horas": 0.31,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "ARAPONGAS - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-05-26",
+      "horas": 23.48,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "ARAUCÁRIA - VARA CRIMINAL (TJPR)",
+      "data": "2025-03-12",
+      "horas": 2.68,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "ARAUCÁRIA - VARA CRIMINAL (TJPR)",
+      "data": "2025-03-21",
+      "horas": 1.99,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "ARAUCÁRIA - VARA CRIMINAL (TJPR)",
+      "data": "2025-05-20",
+      "horas": 2.61,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "ARAUCÁRIA - VARA CRIMINAL (TJPR)",
+      "data": "2025-07-14",
+      "horas": 220.96,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "BARRACÃO - JUÍZO ÚNICO (TJPR)",
+      "data": "2026-04-02",
+      "horas": 0.37,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "BELA VISTA DO PARAÍSO - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-10-23",
+      "horas": 142.4,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "BELA VISTA DO PARAÍSO - JUÍZO ÚNICO (TJPR)",
+      "data": "2026-02-14",
+      "horas": 0.43,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "BOCAIÚVA DO SUL - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-07-10",
+      "horas": 9.34,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "BOCAIÚVA DO SUL - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-07-25",
+      "horas": 1.34,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "BOCAIÚVA DO SUL - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-08-13",
+      "horas": 11.71,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMBARÁ - JUÍZO ÚNICO (TJPR)",
+      "data": "2026-06-12",
+      "horas": 14.22,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMBÉ - VARA CRIMINAL (TJPR)",
+      "data": "2025-09-16",
+      "horas": 0.59,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMBÉ - VARA CRIMINAL (TJPR)",
+      "data": "2026-01-27",
+      "horas": 3.65,
+      "status": "no_prazo",
+      "desfecho": "nao_concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPINA DA LAGOA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-03-13",
+      "horas": 89.66,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPINA DA LAGOA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-04-02",
+      "horas": 166.02,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPINA DA LAGOA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-04-16",
+      "horas": 5.48,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPINA DA LAGOA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-04-23",
+      "horas": 127.56,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPINA DA LAGOA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-05-15",
+      "horas": 19.44,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPINA DA LAGOA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-06-26",
+      "horas": 1.7,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPINA GRANDE DO SUL - VARA CRIMINAL (TJPR)",
+      "data": "2025-11-09",
+      "horas": 0.71,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAMPO MOURÃO - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-05-20",
+      "horas": 0.51,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CAPANEMA - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2026-04-08",
+      "horas": 2.81,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CERRO AZUL - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-12-26",
+      "horas": 0.85,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "COLOMBO - 1ª VARA CRIMINAL (TJPR)",
+      "data": "2026-04-30",
+      "horas": 0.35,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "COLOMBO - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-05-28",
+      "horas": 1.88,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "COLOMBO - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-06-09",
+      "horas": 1.57,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "COLOMBO - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-06-09",
+      "horas": 1.58,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "COLOMBO - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-09-12",
+      "horas": 10.5,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "COLORADO - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-07-15",
+      "horas": 1.66,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "COLORADO - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-08-27",
+      "horas": 21.95,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CURITIBA - 3º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER  CASA DA MULHER BRASILEIRA (TJPR)",
+      "data": "2025-05-14",
+      "horas": 0.49,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CURITIBA - 3º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER  CASA DA MULHER BRASILEIRA (TJPR)",
+      "data": "2025-05-16",
+      "horas": 1.54,
+      "status": "no_prazo",
+      "desfecho": "nao_concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CURITIBA - 3º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER  CASA DA MULHER BRASILEIRA (TJPR)",
+      "data": "2026-01-19",
+      "horas": 2.65,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CURITIBA - 3º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER  CASA DA MULHER BRASILEIRA (TJPR)",
+      "data": "2026-02-23",
+      "horas": 2.24,
+      "status": "no_prazo",
+      "desfecho": "nao_concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CURITIBA - 3º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER  CASA DA MULHER BRASILEIRA (TJPR)",
+      "data": "2026-05-04",
+      "horas": 0.72,
+      "status": "no_prazo",
+      "desfecho": "nao_concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "CURIÚVA - JUÍZO ÚNICO (TJPR)",
+      "data": "2026-03-25",
+      "horas": 27.4,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "GUARAPUAVA - 1ª VARA CRIMINAL (TJPR)",
+      "data": "2025-02-21",
+      "horas": 69.43,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "GUARAPUAVA - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-10-13",
+      "horas": 1.55,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "GUARAPUAVA - 3ª VARA CRIMINAL (TJPR)",
+      "data": "2025-02-12",
+      "horas": 17.13,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "GUARATUBA - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2026-03-20",
+      "horas": 0.73,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "IBIPORÃ - VARA CRIMINAL (TJPR)",
+      "data": "2025-10-09",
+      "horas": 1.98,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "IMBITUVA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-04-23",
+      "horas": 86.55,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "IRATI - VARA CRIMINAL, INFÂNCIA E JUVENTUDE, FAMÍLIA E SUCESSÕES (TJPR)",
+      "data": "2025-12-22",
+      "horas": 0.14,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "IRATI - VARA CRIMINAL, INFÂNCIA E JUVENTUDE, FAMÍLIA E SUCESSÕES (TJPR)",
+      "data": "2026-02-23",
+      "horas": 2.63,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "IRATI - VARA CRIMINAL, INFÂNCIA E JUVENTUDE, FAMÍLIA E SUCESSÕES (TJPR)",
+      "data": "2026-02-23",
+      "horas": 41.83,
+      "status": "no_prazo",
+      "desfecho": "nao_concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "JANDAIA DO SUL - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-10-31",
+      "horas": 15.83,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "LARANJEIRAS DO SUL - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-07-08",
+      "horas": 1.27,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "LONDRINA - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER E VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2025-12-23",
+      "horas": 2.49,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MANGUEIRINHA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-02-07",
+      "horas": 1.91,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MARECHAL CÂNDIDO RONDON - VARA CRIMINAL (TJPR)",
+      "data": "2025-02-21",
+      "horas": 92.3,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MARECHAL CÂNDIDO RONDON - VARA CRIMINAL (TJPR)",
+      "data": "2025-08-21",
+      "horas": 365.91,
+      "status": "fora",
+      "desfecho": "nao_concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MARECHAL CÂNDIDO RONDON - VARA CRIMINAL (TJPR)",
+      "data": "2025-09-19",
+      "horas": 5.33,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MARINGÁ - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER E VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2026-02-12",
+      "horas": 19.35,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MARINGÁ - PLANTÃO JUDICIÁRIO (TJPR)",
+      "data": "2025-12-26",
+      "horas": 3.15,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MATINHOS - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-09-24",
+      "horas": 32.05,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "MATINHOS - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-11-03",
+      "horas": 28.52,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "NOVA AURORA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-09-05",
+      "horas": 39.57,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "NOVA AURORA - JUÍZO ÚNICO (TJPR)",
+      "data": "2026-05-13",
+      "horas": 145.18,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PAIÇANDU - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-10-04",
+      "horas": 30.06,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PARANAGUÁ - 1ª VARA CRIMINAL (TJPR)",
+      "data": "2026-02-26",
+      "horas": 3.28,
+      "status": "no_prazo",
+      "desfecho": "concedida_em_parte"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PARANAGUÁ - PLANTÃO JUDICIÁRIO (TJPR)",
+      "data": "2025-12-18",
+      "horas": 15.24,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PATO BRANCO - VARA CRIMINAL (TJPR)",
+      "data": "2025-02-04",
+      "horas": 0.44,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PATO BRANCO - VARA CRIMINAL (TJPR)",
+      "data": "2025-11-28",
+      "horas": 1.96,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PATO BRANCO - VARA CRIMINAL (TJPR)",
+      "data": "2026-01-24",
+      "horas": 0.07,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PATO BRANCO - VARA CRIMINAL (TJPR)",
+      "data": "2026-04-18",
+      "horas": 14.79,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PINHAIS - PLANTÃO JUDICIÁRIO (TJPR)",
+      "data": "2025-12-22",
+      "horas": 11.34,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PITANGA - VARA CRIMINAL, FAMÍLIA E SUCESSÕES, INFÂNCIA E JUVENTUDE E JUIZADO ESPECIAL CRIMINAL (TJPR)",
+      "data": "2025-07-15",
+      "horas": 16.36,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PONTA GROSSA - 2º JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2026-04-15",
+      "horas": 1.02,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PONTA GROSSA - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2025-02-18",
+      "horas": 22.99,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PONTA GROSSA - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2025-09-11",
+      "horas": 7.24,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PONTA GROSSA - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2025-12-02",
+      "horas": 26.5,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PÉROLA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-03-12",
+      "horas": 2.11,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "PÉROLA - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-06-17",
+      "horas": 5.01,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "QUATRO BARRAS - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-09-13",
+      "horas": 1.2,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "QUATRO BARRAS - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-10-31",
+      "horas": 78.54,
+      "status": "fora",
+      "desfecho": "concedida_em_parte"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "RIBEIRÃO CLARO - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-10-23",
+      "horas": 20.69,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "SÃO JOSÉ DOS PINHAIS - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2025-12-09",
+      "horas": 46.76,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "SÃO JOSÉ DOS PINHAIS - JUIZADO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR CONTRA A MULHER, VARA DE CRIMES CONTRA CRIANÇAS, ADOLESCENTES E IDOSOS (TJPR)",
+      "data": "2026-06-02",
+      "horas": 0.93,
+      "status": "no_prazo",
+      "desfecho": "nao_concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-03-05",
+      "horas": 2.19,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-05-13",
+      "horas": 1.38,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-05-22",
+      "horas": 20.47,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-06-26",
+      "horas": 0.56,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-07-06",
+      "horas": 1.18,
+      "status": "no_prazo",
+      "desfecho": "concedida_em_parte"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-07-31",
+      "horas": 1.09,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-08-19",
+      "horas": 4.49,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-09-09",
+      "horas": 74.16,
+      "status": "fora",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-10-12",
+      "horas": 1.09,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TELÊMACO BORBA - VARA CRIMINAL (TJPR)",
+      "data": "2025-11-18",
+      "horas": 24.83,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TOLEDO - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-03-07",
+      "horas": 1.18,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "TOLEDO - 2ª VARA CRIMINAL (TJPR)",
+      "data": "2025-05-23",
+      "horas": 0.89,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "UBIRATÃ - JUÍZO ÚNICO (TJPR)",
+      "data": "2025-05-20",
+      "horas": 33.63,
+      "status": "no_prazo",
+      "desfecho": "concedida"
+    },
+    {
+      "tribunal": "TJPR",
+      "vara": "UNIÃO DA VITÓRIA - 1ª VARA CRIMINAL (TJPR)",
+      "data": "2026-03-30",
+      "horas": 17.34,
+      "status": "no_prazo",
+      "desfecho": "concedida_em_parte"
+    }
+  ]
+}
